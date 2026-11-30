@@ -28,26 +28,52 @@ void main() {
     await seedPack(Language.cs);
   });
 
-  test('jazyk rodiny patří profilu, přežije restart a řídí jazyk rozhraní',
-      () async {
+  test(
+      'jazyk rodiny patří celé rodině, přežije restart a řídí jazyk '
+      'rozhraní u všech sourozenců', () async {
     final s = ProfileService.instance;
     s.complete(avatar: '🐼', name: 'Olena', home: 'uk');
     expect(AppLanguage.instance.locale, const Locale('uk'));
 
-    // Sourozenec bez jazyka rodiny: rozhraní v jazyce hry.
-    s.complete(avatar: '🐸', name: 'Kuba');
-    expect(AppLanguage.instance.locale, const Locale('cs'));
-
-    await ProfileService.init();
-    s.switchTo(1);
-    expect(s.home.value, 'uk');
+    // Sourozenec: úvod předvyplní jazyk rodiny.
+    s.complete(avatar: '🐸', name: 'Kuba', home: s.home.value);
     expect(AppLanguage.instance.locale, const Locale('uk'));
 
-    // Rodič ho v koutku změní nebo zruší.
-    s.setHome(1, 'vi');
+    await ProfileService.init();
+    expect(s.home.value, 'uk');
+    s.switchTo(1);
+    expect(AppLanguage.instance.locale, const Locale('uk'));
+
+    // Rodič ho v koutku změní nebo zruší — pro všechny děti.
+    s.setHome('vi');
     expect(AppLanguage.instance.locale, const Locale('vi'));
-    s.setHome(1, '');
+    s.switchTo(2);
+    expect(AppLanguage.instance.locale, const Locale('vi'));
+    s.setHome('');
     expect(AppLanguage.instance.locale, const Locale('cs'));
+  });
+
+  test(
+      'převod z ≤ 2.17.1: jazyk rodiny u neaktivního sourozence platí '
+      'pro celou rodinu', () async {
+    // Stav ze zařízení: hraje první dítě, ukrajinštinu měl nastavenou
+    // jen druhý profil → rozhraní zůstávalo česky.
+    SharedPreferences.setMockInitialValues({
+      'flutter.sk.profiles': jsonEncode([
+        {'id': 1, 'name': 'Laurinka', 'avatar': '🐼'},
+        {'id': 2, 'name': 'Ňufíková', 'avatar': '🐰', 'home': 'uk'},
+      ]),
+      'flutter.sk.activeProfile': 1,
+    });
+    await ProfileService.init();
+    expect(ProfileService.instance.home.value, 'uk');
+    expect(AppLanguage.instance.locale, const Locale('uk'));
+
+    // Profily se uloží bez jazyka; po restartu zůstává rodinný.
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('sk.profiles'), isNot(contains('home')));
+    await ProfileService.init();
+    expect(ProfileService.instance.home.value, 'uk');
   });
 
   test('neznámý kód v uloženém profilu rozhraní nerozbije', () {
@@ -118,7 +144,7 @@ void main() {
     }
     expect(done, Language.cs);
     expect(ProgressService.instance.selectedLanguage, Language.cs);
-    expect(ProfileService.instance.active!.home, 'uk');
+    expect(ProfileService.instance.home.value, 'uk');
     expect(AppLanguage.instance.locale, const Locale('uk'));
   });
 
@@ -128,6 +154,8 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
     ProfileService.instance.complete(avatar: '🐼', name: 'Olena', home: 'uk');
+    ProfileService.instance.complete(avatar: '🐰', name: 'Kuba', home: 'uk');
+    ProfileService.instance.switchTo(1);
 
     await tester.pumpWidget(localizedApp(
       locale: AppLanguage.instance.locale,
@@ -136,19 +164,22 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(tester.takeException(), isNull);
+    // Jeden výběr pro celou rodinu, ne u každého profilu.
     expect(find.textContaining('Українська'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('home-1')));
+    await tester.tap(find.byKey(const ValueKey('home-language')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.textContaining('Tiếng Việt').last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(ProfileService.instance.active!.home, 'vi');
+    expect(ProfileService.instance.home.value, 'vi');
+    expect(AppLanguage.instance.locale, const Locale('vi'));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('úvod: jazykem rodiny může být i jazyk hry (anglická rodina, '
+  testWidgets(
+      'úvod: jazykem rodiny může být i jazyk hry (anglická rodina, '
       'dítě čte česky)', (tester) async {
     await tester.pumpWidget(localizedApp(
       home: OnboardingScreen(initialLanguage: Language.cs, onDone: (_) {}),

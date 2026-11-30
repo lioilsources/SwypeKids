@@ -38,7 +38,7 @@ String homeLanguageFlag(String code) => switch (code) {
     };
 
 /// Jazyk UI = jazyk packu, který dítě hraje (německé dítě vidí německé
-/// menu), pokud profil nemá vlastní jazyk rodiny ([ProfileService.home]).
+/// menu), pokud rodina nemá nastavený jazyk rodiny ([ProfileService.home]).
 /// HomeShell ho mění spolu s jazykem; MaterialApp poslouchá obojí.
 class AppLanguage extends ValueNotifier<Language> {
   AppLanguage._() : super(Language.en);
