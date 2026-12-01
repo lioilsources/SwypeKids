@@ -1,5 +1,22 @@
 # Changelog
 
+## [08/11/2026] — v2.18.0
+- Mapa: lekce spojuje cestička loukou — kytky se vlní ve větru podle ročního období, po cestě hopkají zvířátka biotopu, v noci spí; prošlá část cesty je prosvětlená
+- Svět zvířátka: na tácku je od začátku jídlo, pití a hračka (dřív jen jablko, dokud dítě nenašlo slova) a další dárky jako „?“ siluetky, které si dítě vyslouží v lekcích
+
+## [01/11/2026] — v2.17.4
+- Android: deklarace TTS_SERVICE v manifestu, aby předčítání našlo hlasový engine i na starších Androidech 11+ (první vydání na Google Play)
+- Rodičovský koutek: zásady ochrany soukromí přímo v aplikaci (požadavek Google Play)
+- Obchod: lokalizované snímky a texty pro App Store, opravené údaje o účtu Google Play v docs/STORE.md
+
+## [26/10/2026] — v2.17.3
+- Build pod Xcode 27: nejnižší podporovaná verze iOS 15 a macOS 12
+- Obchod: snímky pro iPhone 6,3", hlavička a obrázek pro hledání v App Store, jazyk rodiny v popisu záznamu
+
+## [15/10/2026] — v2.17.2
+- Android: nové ID aplikace com.ab.SwypeKids pro Google Play (účet A+B)
+- Obchod: podklady pro Google Play (snímky 1080×1920 a tablet, hlavní obrázek, odpovědi v docs/STORE.md)
+
 ## [09/10/2026] — v2.17.1
 - Jazykem rodiny může být kterýkoli z 12 jazyků rozhraní: úvod nabízí u 🗣 všechny vlajky (anglická rodina, dítě čte česky)
 
