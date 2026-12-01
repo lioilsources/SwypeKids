@@ -314,27 +314,27 @@ class _ParentScreenState extends State<ParentScreen> {
       );
 
   static TextStyle get _valueStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 18,
-    fontWeight: FontWeight.w900,
-    color: Color(0xFFFFD200),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 18,
+        fontWeight: FontWeight.w900,
+        color: Color(0xFFFFD200),
+      );
   static TextStyle get _labelStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 12,
-    fontWeight: FontWeight.w700,
-    color: Colors.white.withValues(alpha: 0.55),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        color: Colors.white.withValues(alpha: 0.55),
+      );
   static TextStyle get _bodyStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 14,
-    fontWeight: FontWeight.w700,
-    height: 1.4,
-    color: Colors.white.withValues(alpha: 0.85),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        height: 1.4,
+        color: Colors.white.withValues(alpha: 0.85),
+      );
 }
 
 TextStyle get _body => TextStyle(
@@ -538,6 +538,38 @@ class _ParentSettingsState extends State<ParentSettings> {
           ),
         ),
         const SizedBox(height: 14),
+        // Jazyk rodiny: menu a nápověda v řeči, které rozumějí rodiče
+        // (děti se učí číst česky, rodina mluví ukrajinsky). Jeden pro
+        // celou rodinu — menu čtou rodiče, ne dítě.
+        DropdownButtonFormField<String>(
+          key: const ValueKey('home-language'),
+          initialValue:
+              kHomeLanguages.contains(ProfileService.instance.home.value)
+                  ? ProfileService.instance.home.value
+                  : '',
+          isExpanded: true,
+          dropdownColor: const Color(0xFF1A1A2E),
+          style: TextStyle(
+              fontFamily: kFont,
+              fontFamilyFallback: kFontFallback,
+              color: Colors.white),
+          decoration: InputDecoration(
+            labelText: context.l.homeLanguageLabel,
+            isDense: true,
+          ),
+          items: [
+            DropdownMenuItem(
+                value: '', child: Text(context.l.homeLanguageSame)),
+            for (final code in kHomeLanguages)
+              DropdownMenuItem(
+                value: code,
+                child:
+                    Text('${homeLanguageFlag(code)} ${homeLanguageName(code)}'),
+              ),
+          ],
+          onChanged: (v) => ProfileService.instance.setHome(v ?? ''),
+        ),
+        const SizedBox(height: 14),
         Text(context.l.profilesTitle,
             style: TextStyle(
                 fontFamily: kFont,
@@ -573,36 +605,6 @@ class _ParentSettingsState extends State<ParentSettings> {
                     onChanged: (v) => ProfileService.instance.setCalled(
                         p.id, v.trim() == czechVocative(p.name) ? '' : v),
                   ),
-                // Jazyk rodiny: menu a nápověda v řeči, které doma rozumějí
-                // (dítě se učí číst česky, rodina mluví ukrajinsky).
-                DropdownButtonFormField<String>(
-                  key: ValueKey('home-${p.id}'),
-                  initialValue: kHomeLanguages.contains(p.home) ? p.home : '',
-                  isExpanded: true,
-                  dropdownColor: const Color(0xFF1A1A2E),
-                  style: TextStyle(
-                      fontFamily: kFont,
-                      fontFamilyFallback: kFontFallback,
-                      color: Colors.white),
-                  decoration: InputDecoration(
-                    labelText: context.l.homeLanguageLabel,
-                    isDense: true,
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                        value: '', child: Text(context.l.homeLanguageSame)),
-                    for (final code in kHomeLanguages)
-                      DropdownMenuItem(
-                        value: code,
-                        child: Text(
-                            '${homeLanguageFlag(code)} ${homeLanguageName(code)}'),
-                      ),
-                  ],
-                  onChanged: (v) {
-                    ProfileService.instance.setHome(p.id, v ?? '');
-                    setState(() {});
-                  },
-                ),
               ],
             ),
             trailing: ProfileService.instance.profiles.length > 1
