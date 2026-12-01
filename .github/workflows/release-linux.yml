@@ -50,6 +50,8 @@ jobs:
             -C ./build/linux/x64/release/bundle .
 
       - name: Package as AppImage (icon + .desktop)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           APP_DIR="."
@@ -84,7 +86,10 @@ jobs:
           EOF
           chmod +x AppDir/AppRun
 
-          wget -q "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage" -O appimagetool
+          # Anonymous downloads from runners get throttled (wget exit 8);
+          # fetch authenticated from the maintained appimagetool repo.
+          gh release download continuous -R AppImage/appimagetool \
+            -p 'appimagetool-x86_64.AppImage' -O appimagetool --clobber
           chmod +x appimagetool
           ./appimagetool --appimage-extract >/dev/null   # avoid needing FUSE on CI
           ARCH=x86_64 ./squashfs-root/AppRun AppDir "$APP_NAME-${GITHUB_REF_NAME//\//-}-x86_64.AppImage"
