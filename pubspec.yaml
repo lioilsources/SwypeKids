@@ -15,6 +15,11 @@ dependencies:
   flutter_tts: ^4.0.0
   intl: ^0.20.2
   shared_preferences: ^2.3.0
+  # "Rate the app" with the shared ol1n rules (kids mode: parent corner only).
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
   # Shared kid typography. For local development next to the package, add
   #   dependency_overrides: {cute_kid_fonts: {path: <path to CuteKidFonts>}}
   cute_kid_fonts:

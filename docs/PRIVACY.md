@@ -1,6 +1,6 @@
 # SwypeKids — Zásady ochrany soukromí / Privacy Policy
 
-Platí od 1. 10. 2026 · Effective 2026-10-01
+Platí od 19. 12. 2026 · Effective 2026-12-19
 
 Správce / Controller: Oldřich Vořechovský (lioilsources)
 Kontakt / Contact: business@olin.now
@@ -39,6 +39,10 @@ může smazat i v rodičovském koutku (smazání profilu).
 
 Nastavení a statistiky jsou za jednoduchou bránou (početní příklad), aby je
 dítě neměnilo. Statistiky vznikají jen z lokálního postupu dítěte.
+
+Hodnocení aplikace patří jen rodiči. Řádek „Ohodnotit appku“ otevře stránku
+aplikace v obchodě. Sama si aplikace o hodnocení neříká a nedozví se, jestli
+a jak rodič hodnotil.
 
 ### Děti a zákonné požadavky
 
@@ -96,6 +100,10 @@ can also delete it in the parent corner (delete profile).
 Settings and statistics sit behind a simple gate (an arithmetic question)
 so children do not change them. Statistics are derived only from the
 child's local progress.
+
+Rating the app is for parents only. The "Rate the app" row opens the app's
+store page. The app never asks for a rating by itself and never learns
+whether or how a parent rated it.
 
 ### Children and legal requirements
 

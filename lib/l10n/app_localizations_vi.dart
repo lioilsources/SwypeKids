@@ -544,4 +544,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Chính sách quyền riêng tư';
+
+  @override
+  String get rateApp => 'Đánh giá ứng dụng';
 }

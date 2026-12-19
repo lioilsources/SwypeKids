@@ -7,6 +7,7 @@ import 'screens/onboarding_screen.dart';
 import 'services/entitlement_service.dart';
 import 'services/profile_service.dart';
 import 'services/progress_service.dart';
+import 'services/review_service.dart';
 import 'services/session_service.dart';
 import 'services/settings_service.dart';
 import 'services/tts_service.dart';
@@ -28,6 +29,8 @@ Future<void> main() async {
   await SettingsService.instance.load();
   await SessionService.instance.load();
   SessionService.instance.start();
+  // "Rate the app" in the parent corner (kids mode, no automatic prompt).
+  await ReviewService.init();
   WorldClockService.instance.start();
   // Zvuková relace iOS musí být nastavená dřív, než naběhne audio engine.
   await TtsService.configureAudioSession();

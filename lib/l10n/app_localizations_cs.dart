@@ -544,4 +544,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Zásady ochrany soukromí';
+
+  @override
+  String get rateApp => 'Ohodnotit appku';
 }

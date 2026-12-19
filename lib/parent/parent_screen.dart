@@ -11,6 +11,7 @@ import '../services/achievement_service.dart';
 import '../services/pack_service.dart';
 import '../services/profile_service.dart';
 import '../services/progress_service.dart';
+import '../services/review_service.dart';
 import '../services/session_service.dart';
 import '../services/settings_service.dart';
 import '../world/world_clock.dart';
@@ -129,6 +130,15 @@ class _ParentScreenState extends State<ParentScreen> {
                             builder: (_) => const PrivacyPolicyScreen()),
                       ),
                     ),
+                    if (ReviewService.supported)
+                      ListTile(
+                        key: const Key('rate-app'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.star_outline,
+                            color: Color(0xFFA0C4FF)),
+                        title: Text(context.l.rateApp, style: _body),
+                        onTap: ReviewService.openStorePage,
+                      ),
                     // Obchod je vypnutý (StoreConfig) — žádná záložka. Jen
                     // v debug buildu přepínač na vyzkoušení zámků.
                     if (kDebugMode)

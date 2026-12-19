@@ -1,5 +1,8 @@
 # Changelog
 
+## [Nevydáno]
+- Rodičovský koutek: řádek „Ohodnotit appku“ otevře stránku v obchodě. Dítěti se žádost o hodnocení nikdy nezobrazí a nic se neměří
+
 ## [01/12/2026] — v2.18.1
 - Jazyk rodiny (menu a nápověda) platí pro celou rodinu, ne jen pro jedno dítě: v koutku pro rodiče je jeden výběr pro všechny sourozence. Dřív se ukrajinština nebo vietnamština nastavená sourozenci, který zrovna nehrál, neprojevila. Dosavadní nastavení se převede samo
 

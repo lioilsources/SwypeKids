@@ -545,4 +545,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Політика конфіденційності';
+
+  @override
+  String get rateApp => 'Оцінити застосунок';
 }
