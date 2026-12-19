@@ -11,6 +11,7 @@ import '../services/achievement_service.dart';
 import '../services/entitlement_service.dart';
 import '../services/pack_service.dart';
 import '../services/progress_service.dart';
+import '../services/review_service.dart';
 import '../services/session_service.dart';
 import '../services/settings_service.dart';
 import '../services/tts_service.dart';
@@ -236,6 +237,7 @@ class _GameScreenState extends State<GameScreen>
         progress.markCompleted(widget.pack.id, _lesson.id, stars);
       }
       progress.recordAttempt(widget.pack.id, _lesson.target, success: true);
+      ReviewService.wordCompleted();
       final gotWord = progress.addWord(widget.pack.id, _lesson.vocab);
       if (stars < 3) _allThreeStars = false;
       final badges = AchievementService.instance.check(

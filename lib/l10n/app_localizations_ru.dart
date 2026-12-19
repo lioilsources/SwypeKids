@@ -545,4 +545,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get rateApp => 'Оценить приложение';
 }

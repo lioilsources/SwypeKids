@@ -163,5 +163,6 @@
   "storeDebugForget": "Забыть покупки",
   "homeLanguageLabel": "Язык семьи (меню и подсказки)",
   "homeLanguageSame": "Такой же, как язык игры",
-  "parentPrivacy": "Политика конфиденциальности"
+  "parentPrivacy": "Политика конфиденциальности",
+  "rateApp": "Оценить приложение"
 }

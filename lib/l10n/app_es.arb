@@ -266,5 +266,6 @@
   "storeDebugForget": "Olvidar compras",
   "homeLanguageLabel": "Idioma de la familia (menús y ayudas)",
   "homeLanguageSame": "El mismo que el del juego",
-  "parentPrivacy": "Política de privacidad"
+  "parentPrivacy": "Política de privacidad",
+  "rateApp": "Valorar la app"
 }

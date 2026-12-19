@@ -163,5 +163,6 @@
   "storeDebugForget": "Forget purchases",
   "homeLanguageLabel": "Family language (menus and hints)",
   "homeLanguageSame": "Same as the game language",
-  "parentPrivacy": "Privacy policy"
+  "parentPrivacy": "Privacy policy",
+  "rateApp": "Rate the app"
 }

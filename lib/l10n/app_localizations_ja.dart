@@ -538,4 +538,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'プライバシーポリシー';
+
+  @override
+  String get rateApp => 'アプリを評価する';
 }

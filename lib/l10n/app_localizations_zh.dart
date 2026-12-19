@@ -538,4 +538,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get parentPrivacy => '隐私政策';
+
+  @override
+  String get rateApp => '为应用评分';
 }
