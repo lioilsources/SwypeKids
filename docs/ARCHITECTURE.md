@@ -54,6 +54,8 @@ lib/
 │   ├── settings_service.dart # Parent settings: leftHanded, sessionLimitMin (persisted ChangeNotifier)
 │   ├── profile_service.dart # Child profiles (siblings): avatar, name, active id; profile 1 = legacy keys, others sk.p{id}.…
 │   ├── progress_service.dart # shared_preferences: stars, collectibles, language, word bag, book, badges (sk.global)
+│   ├── review_service.dart  # "Rate the app" via ol1n_liveops (parent corner, no automatic prompt)
+│   ├── telemetry_service.dart # Anonymous statistics (ol1n_telemetry): dictionary = docs/telemetry.md, route names → screens, unit flow
 │   └── tts_service.dart     # flutter_tts wrapper (listen rounds, sentences)
 ├── store/
 │   ├── store_config.dart    # StoreConfig.enabled — the one switch; false = everything unlocked, no purchase UI

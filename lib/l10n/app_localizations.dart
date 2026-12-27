@@ -673,6 +673,18 @@ abstract class AppLocalizations {
   /// **'Písmo pro dyslektiky (OpenDyslexic)'**
   String get settingDyslexiaFont;
 
+  /// Parent corner switch: anonymous usage statistics on or off. Shown only in builds that can send them.
+  ///
+  /// In cs, this message translates to:
+  /// **'Anonymní statistiky'**
+  String get settingStats;
+
+  /// No description provided for @settingStatsHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Které části appky se používají, nic, co by vás nebo dítě identifikovalo. Pomáhá appku zlepšovat.'**
+  String get settingStatsHint;
+
   /// No description provided for @settingSeason.
   ///
   /// In cs, this message translates to:

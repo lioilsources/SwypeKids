@@ -10,12 +10,14 @@ import 'services/progress_service.dart';
 import 'services/review_service.dart';
 import 'services/session_service.dart';
 import 'services/settings_service.dart';
+import 'services/telemetry_service.dart';
 import 'services/tts_service.dart';
 import 'ui/app_font.dart';
 import 'ui/l10n.dart';
 import 'world/world_clock.dart';
 
 Future<void> main() async {
+  final launchedAt = DateTime.now();
   WidgetsFlutterBinding.ensureInitialized();
   await ProfileService.init();
   await ProgressService.init(profile: ProfileService.instance.activeId);
@@ -29,7 +31,9 @@ Future<void> main() async {
   await SettingsService.instance.load();
   await SessionService.instance.load();
   SessionService.instance.start();
-  // "Rate the app" in the parent corner (kids mode, no automatic prompt).
+  // Anonymous statistics (docs/telemetry.md): the app never waits on them.
+  initTelemetry(launchedAt: launchedAt).ignore();
+  // "Rate the app" in the parent corner (no automatic prompt).
   await ReviewService.init();
   WorldClockService.instance.start();
   // Zvuková relace iOS musí být nastavená dřív, než naběhne audio engine.
@@ -79,6 +83,8 @@ Language languageOfCountry(String? country) => switch (country) {
       _ => Language.en,
     };
 
+final _telemetryObserver = SwypeTelemetryObserver();
+
 class SwyperKidsApp extends StatelessWidget {
   const SwyperKidsApp({super.key});
 
@@ -94,6 +100,8 @@ class SwyperKidsApp extends StatelessWidget {
       ]),
       builder: (context, _) => MaterialApp(
       title: 'SwypeKids',
+      // Screens for anonymous statistics from route names (kScreenRoutes).
+      navigatorObservers: [_telemetryObserver],
       locale: AppLanguage.instance.locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -126,7 +134,10 @@ class _FirstStart extends StatelessWidget {
     return OnboardingScreen(
       initialLanguage: _detectLanguage(),
       onDone: (lang) => Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => HomeShell(initialLanguage: lang)),
+        MaterialPageRoute(
+          settings: const RouteSettings(name: '/'),
+          builder: (_) => HomeShell(initialLanguage: lang),
+        ),
       ),
     );
   }

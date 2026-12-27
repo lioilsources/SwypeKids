@@ -13,6 +13,7 @@ import '../services/pack_service.dart';
 import '../services/progress_service.dart';
 import '../services/review_service.dart';
 import '../services/session_service.dart';
+import '../services/telemetry_service.dart';
 import '../services/settings_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/challenge_card.dart';
@@ -162,6 +163,10 @@ class _GameScreenState extends State<GameScreen>
           (l) => EntitlementService.instance.lessonPlayable(widget.pack, l))
       : !EntitlementService.instance.unlocked(widget.pack, _unit);
 
+  /// Anonymous statistics: this run as the `unit` flow (docs/telemetry.md).
+  late final _telemetry = UnitTelemetry(
+      practice: _isPractice, unit: _isPractice ? 0 : widget.unitIndex + 1);
+
   String _emojiFor(String letter) =>
       PackService.instance.keyEmojiFor(widget.pack, letter);
 
@@ -179,6 +184,7 @@ class _GameScreenState extends State<GameScreen>
       return;
     }
     _prevUnlocked = _lesson.unlocked;
+    _telemetry.started();
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
@@ -193,6 +199,7 @@ class _GameScreenState extends State<GameScreen>
     _timerNext?.cancel();
     _timerShake?.cancel();
     _timerNew?.cancel();
+    _telemetry.left();
     super.dispose();
   }
 
@@ -238,6 +245,8 @@ class _GameScreenState extends State<GameScreen>
       }
       progress.recordAttempt(widget.pack.id, _lesson.target, success: true);
       ReviewService.wordCompleted();
+      _telemetry.word(stars);
+      telemetryWordDone(_lesson.type, stars);
       final gotWord = progress.addWord(widget.pack.id, _lesson.vocab);
       if (stars < 3) _allThreeStars = false;
       final badges = AchievementService.instance.check(
@@ -289,6 +298,7 @@ class _GameScreenState extends State<GameScreen>
     _wordForSentence = null;
     if (word != null && mounted) {
       await Navigator.of(context).push(MaterialPageRoute<String>(
+        settings: const RouteSettings(name: 'word_sentence'),
         builder: (_) => WordSentenceScreen(pack: widget.pack, word: word),
       ));
     }
@@ -327,6 +337,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _finishUnit() {
+    _telemetry.finished();
     if (_isPractice) {
       // Procvičování nemá nálepku; oslava proběhla po každém kole.
       Navigator.of(context).pop(_sessionStars);
@@ -349,6 +360,7 @@ class _GameScreenState extends State<GameScreen>
 
     if (packDone) {
       Navigator.of(context).pushReplacement(MaterialPageRoute(
+        settings: const RouteSettings(name: 'win'),
         builder: (ctx) => WinScreen(
           stars: progress.totalStars(widget.pack.id),
           onRestart: () => Navigator.of(ctx).pop(),
@@ -356,6 +368,7 @@ class _GameScreenState extends State<GameScreen>
       ));
     } else {
       Navigator.of(context).pushReplacement(MaterialPageRoute(
+        settings: const RouteSettings(name: 'unit_complete'),
         builder: (_) => UnitCompleteScreen(
           reward: _unit.reward,
           stars: _sessionStars,

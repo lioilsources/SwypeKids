@@ -93,6 +93,8 @@
   "settingMusic": "Musica",
   "settingLeftHanded": "Mancino (tastiera a specchio)",
   "settingDyslexiaFont": "Carattere per dislessia (OpenDyslexic)",
+  "settingStats": "Statistiche anonime",
+  "settingStatsHint": "Quali parti dell’app vengono usate, niente che identifichi te o tuo figlio. Aiuta a migliorare l’app.",
   "settingSeason": "Stagione sulla mappa",
   "seasonAuto": "secondo il calendario",
   "seasonSpring": "primavera",

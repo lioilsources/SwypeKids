@@ -1,18 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:ol1n_liveops/ol1n_liveops.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// App version for LiveOps (the review rules count days per version).
 /// `test/review_service_test.dart` keeps it equal to `pubspec.yaml`.
 const kAppVersion = '2.18.1';
 
-/// Store review through `ol1n_liveops`, set up as a kids app (`kids: true`
-/// in StoreMetrics `apps.yaml`):
-/// - no automatic review prompt anywhere: the package shows it after a delay,
-///   when the parent may already have handed the device back to the child,
+/// Store review through `ol1n_liveops`. Not a kids app since 27. 12. 2026
+/// (Olin: "nechci dětskou apku"), so `kids: false` and measured:
+/// - still no automatic review prompt: the app is often played by a child,
+///   so rating stays a parent's decision,
 /// - "Rate the app" in the parent corner (behind the gate) opens the store
 ///   page,
-/// - nothing is measured (no `meter`), state stays on the device.
+/// - `core_action` and `store_review_link` go to the anonymous statistics
+///   (`meter: Telemetry.track`, docs/telemetry.md).
 ///
 /// Only iOS, Android and macOS have a store page; elsewhere every call is a
 /// no-op and the row is hidden.
@@ -36,7 +38,8 @@ abstract final class ReviewService {
         appVersion: kAppVersion,
         appStoreId: appStoreId,
         store: PrefsLiveOpsStore(),
-        kids: true,
+        kids: false,
+        meter: Telemetry.track,
       ));
     } catch (_) {
       // Review is optional; the game runs without it.

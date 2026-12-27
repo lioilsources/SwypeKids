@@ -93,6 +93,8 @@
   "settingMusic": "音乐",
   "settingLeftHanded": "左撇子（镜像键盘）",
   "settingDyslexiaFont": "阅读障碍友好字体（OpenDyslexic）",
+  "settingStats": "匿名统计",
+  "settingStatsHint": "只记录使用了应用的哪些部分，不含任何能识别您或孩子的信息。帮助改进应用。",
   "settingSeason": "地图上的季节",
   "seasonAuto": "按日历",
   "seasonSpring": "春",

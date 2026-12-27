@@ -311,6 +311,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Шрифт для людей з дислексією (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Анонімна статистика';
+
+  @override
+  String get settingStatsHint =>
+      'Які частини застосунку використовуються, нічого, що могло б ідентифікувати вас чи дитину. Допомагає покращувати застосунок.';
+
+  @override
   String get settingSeason => 'Пора року на мапі';
 
   @override

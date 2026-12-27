@@ -93,6 +93,8 @@
   "settingMusic": "Musik",
   "settingLeftHanded": "Linkshänder (gespiegelte Tastatur)",
   "settingDyslexiaFont": "Schrift für Legasthenie (OpenDyslexic)",
+  "settingStats": "Anonyme Statistiken",
+  "settingStatsHint": "Welche Teile der App genutzt werden, nichts, was Sie oder Ihr Kind identifiziert. Hilft, die App zu verbessern.",
   "settingSeason": "Jahreszeit auf der Karte",
   "seasonAuto": "nach Kalender",
   "seasonSpring": "Frühling",

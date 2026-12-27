@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 import '../audio/audio_service.dart';
 import '../data/lessons.dart';
 import '../services/entitlement_service.dart';
 import '../services/profile_service.dart';
 import '../services/progress_service.dart';
 import '../services/session_service.dart';
+import '../services/telemetry_service.dart';
 import '../parent/parent_gate.dart';
 import '../parent/parent_screen.dart';
 import '../widgets/language_picker.dart';
@@ -91,6 +93,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           .allowed(ProgressService.instance.selectedLanguage ?? _lang);
       _view = AppView.swype;
     });
+    telemetryHomeView(_view.name);
     AppLanguage.instance.value = _lang;
     Navigator.of(context).maybePop();
   }
@@ -98,17 +101,20 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   /// Nový sourozenec: stejný onboarding jako při prvním startu.
   Future<void> _addProfile() async {
     Navigator.of(context).maybePop();
-    await Navigator.of(context).push(MaterialPageRoute(
+    final added = await Navigator.of(context).push(MaterialPageRoute<Language>(
+      settings: const RouteSettings(name: 'onboarding'),
       builder: (ctx) => OnboardingScreen(
         initialLanguage: _lang,
         onDone: (lang) => Navigator.of(ctx).pop(lang),
       ),
     ));
+    if (added != null) Telemetry.feature('profile_add');
     if (!mounted) return;
     setState(() {
       _lang = ProgressService.instance.selectedLanguage ?? _lang;
       _view = AppView.swype;
     });
+    telemetryHomeView(_view.name);
     AppLanguage.instance.value = _lang;
   }
 
@@ -116,8 +122,10 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   Future<void> _openParent() async {
     Navigator.of(context).maybePop();
     await Navigator.of(context).push(MaterialPageRoute(
+      settings: const RouteSettings(name: 'parent_gate'),
       builder: (ctx) => ParentGate(
         onPassed: () => Navigator.of(ctx).pushReplacement(MaterialPageRoute(
+          settings: const RouteSettings(name: 'parent'),
           builder: (_) => ParentScreen(language: _lang),
         )),
       ),
@@ -148,6 +156,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   void _setView(AppView v) {
     AudioService.instance.play(Sfx.tap);
     setState(() => _view = v);
+    telemetryHomeView(v.name);
     _mapKey.currentState?.setAmbientActive(v == AppView.swype);
     Navigator.of(context).maybePop();
   }

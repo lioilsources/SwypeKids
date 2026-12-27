@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../audio/audio_service.dart';
 import '../data/czech_vocative.dart';
@@ -24,7 +25,8 @@ import 'store_debug_panel.dart';
 enum LetterStatus { unseen, practicing, mastered }
 
 /// Rodičovský koutek: přehled, mřížka písmen, doporučení pro doma, metoda,
-/// nastavení. Vše čte lokální postup — žádná síť, žádný tracking.
+/// nastavení. Vše čte lokální postup; ven jdou jen anonymní statistiky
+/// (docs/telemetry.md), které se tu dají vypnout.
 class ParentScreen extends StatefulWidget {
   final Language language;
 
@@ -127,6 +129,7 @@ class _ParentScreenState extends State<ParentScreen> {
                       title: Text(context.l.parentPrivacy, style: _body),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
+                            settings: const RouteSettings(name: 'privacy'),
                             builder: (_) => const PrivacyPolicyScreen()),
                       ),
                     ),
@@ -355,7 +358,7 @@ TextStyle get _body => TextStyle(
     );
 
 /// Zásady ochrany soukromí přímo v aplikaci (vyžaduje Google Play). Text je
-/// `docs/PRIVACY.md` z assetů: aplikace nemá síť ani odkazy ven.
+/// `docs/PRIVACY.md` z assetů: zobrazí se i offline, bez odkazů ven.
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
@@ -452,7 +455,10 @@ class _ParentSettingsState extends State<ParentSettings> {
             '🫲',
             context.l.settingLeftHanded,
             SettingsService.instance.leftHanded,
-            (v) => SettingsService.instance.leftHanded = v),
+            (v) {
+          if (v) Telemetry.feature('left_handed');
+          SettingsService.instance.leftHanded = v;
+        }),
         toggle(
             'pet-rounds-toggle',
             '✏️',
@@ -464,7 +470,34 @@ class _ParentSettingsState extends State<ParentSettings> {
             '🔤',
             context.l.settingDyslexiaFont,
             SettingsService.instance.dyslexiaFont,
-            (v) => SettingsService.instance.dyslexiaFont = v),
+            (v) {
+          if (v) Telemetry.feature('dyslexia_font');
+          SettingsService.instance.dyslexiaFont = v;
+        }),
+        // Anonymous statistics (docs/telemetry.md): shown only in a build
+        // that can send them; off wipes the queue at once.
+        if (Telemetry.isConfigured)
+          SwitchListTile(
+            key: const ValueKey('stats-toggle'),
+            value: Telemetry.isEnabled,
+            onChanged: (v) async {
+              await Telemetry.setEnabled(v);
+              if (mounted) setState(() {});
+            },
+            activeThumbColor: const Color(0xFFFFD200),
+            contentPadding: EdgeInsets.zero,
+            title: Text('📊  ${context.l.settingStats}',
+                style: TextStyle(
+                    fontFamily: kFont,
+                    fontFamilyFallback: kFontFallback,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white)),
+            subtitle: Text(context.l.settingStatsHint,
+                style: TextStyle(
+                    fontFamily: kFont,
+                    fontFamilyFallback: kFontFallback,
+                    color: Colors.white.withValues(alpha: 0.7))),
+          ),
         const SizedBox(height: 8),
         Text(context.l.settingTimeLimit,
             style: TextStyle(
@@ -491,7 +524,10 @@ class _ParentSettingsState extends State<ParentSettings> {
                         label: Text(
                             m == 0 ? context.l.noLimit : context.l.minutes(m)),
                         selected: settings.sessionLimitMin == m,
-                        onSelected: (_) => settings.sessionLimitMin = m,
+                        onSelected: (_) {
+                          if (m > 0) Telemetry.feature('time_limit');
+                          settings.sessionLimitMin = m;
+                        },
                       ),
                   ],
                 ),

@@ -93,6 +93,8 @@
   "settingMusic": "Музика",
   "settingLeftHanded": "Для шульги (дзеркальна клавіатура)",
   "settingDyslexiaFont": "Шрифт для людей з дислексією (OpenDyslexic)",
+  "settingStats": "Анонімна статистика",
+  "settingStatsHint": "Які частини застосунку використовуються, нічого, що могло б ідентифікувати вас чи дитину. Допомагає покращувати застосунок.",
   "settingSeason": "Пора року на мапі",
   "seasonAuto": "за календарем",
   "seasonSpring": "весна",
