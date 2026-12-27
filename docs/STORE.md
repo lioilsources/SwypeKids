@@ -26,7 +26,7 @@ metadata pro fastlane a `fastlane metadata` je nahraje (§2, §3).
 | Podpora (URL) | `https://olin.now/swypekids.html` — App Store Connect ji chce vyplnit u **každé** lokalizace zvlášť |
 | Marketing (URL, volitelné) | `https://olin.now/swypekids.html` |
 | Copyright | © 2026 Oldřich Vořechovský |
-| Kontakt (recenze, podpora) | oldrich.vorechovsky.jr@gmail.com |
+| Kontakt (recenze, podpora) | business@olin.now |
 | Šifrování | `ITSAppUsesNonExemptEncryption = false` je v Info.plist; žádný dotaz při odeslání |
 
 ### Apple — App Privacy („nutriční štítek“)
