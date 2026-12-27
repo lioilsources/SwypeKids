@@ -93,6 +93,8 @@
   "settingMusic": "Nhạc",
   "settingLeftHanded": "Thuận tay trái (bàn phím đảo chiều)",
   "settingDyslexiaFont": "Phông chữ cho người khó đọc (OpenDyslexic)",
+  "settingStats": "Thống kê ẩn danh",
+  "settingStatsHint": "Chỉ những phần nào của ứng dụng được dùng, không có gì nhận dạng bạn hay con bạn. Giúp cải thiện ứng dụng.",
   "settingSeason": "Mùa trên bản đồ",
   "seasonAuto": "theo lịch",
   "seasonSpring": "xuân",

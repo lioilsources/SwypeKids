@@ -310,6 +310,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Phông chữ cho người khó đọc (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Thống kê ẩn danh';
+
+  @override
+  String get settingStatsHint =>
+      'Chỉ những phần nào của ứng dụng được dùng, không có gì nhận dạng bạn hay con bạn. Giúp cải thiện ứng dụng.';
+
+  @override
   String get settingSeason => 'Mùa trên bản đồ';
 
   @override

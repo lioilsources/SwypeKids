@@ -245,6 +245,7 @@ class _IslandPiece extends StatelessWidget {
       onTap: () {
         AudioService.instance.play(Sfx.tap);
         Navigator.of(context).push(MaterialPageRoute(
+          settings: const RouteSettings(name: 'pet'),
           builder: (_) =>
               PetScreen(pack: pack, unitIndex: pack.units.indexOf(unit)),
         ));

@@ -93,6 +93,8 @@
   "settingMusic": "Música",
   "settingLeftHanded": "Canhoto (teclado espelhado)",
   "settingDyslexiaFont": "Fonte para dislexia (OpenDyslexic)",
+  "settingStats": "Estatísticas anônimas",
+  "settingStatsHint": "Quais partes do app são usadas, nada que identifique você ou seu filho. Ajuda a melhorar o app.",
   "settingSeason": "Estação no mapa",
   "seasonAuto": "pelo calendário",
   "seasonSpring": "primavera",

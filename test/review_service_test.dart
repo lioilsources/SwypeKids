@@ -35,8 +35,9 @@ void main() {
   late _FakePlatform platform;
   late MemoryLiveOpsStore store;
   late DateTime now;
+  late List<String> metered;
 
-  /// LiveOps as in the app (kids mode), with a state where every review
+  /// LiveOps as in the app (not a kids app, metered), with a state where every review
   /// rule except the parent zone already agrees.
   Future<void> initLiveOps() async {
     final today = liveOpsDay(now);
@@ -54,7 +55,8 @@ void main() {
         appVersion: kAppVersion,
         appStoreId: ReviewService.appStoreId,
         store: store,
-        kids: true,
+        kids: false,
+        meter: (event, props) => metered.add(event),
       ),
       clock: () => now,
       platform: platform,
@@ -73,6 +75,7 @@ void main() {
     Ol1nLiveOps.resetForTest();
     platform = _FakePlatform();
     now = DateTime(2027, 3, 10, 17);
+    metered = [];
   });
 
   tearDown(Ol1nLiveOps.resetForTest);
@@ -91,13 +94,18 @@ void main() {
     ReviewService.wordCompleted();
     await Ol1nLiveOps.review.idle;
     expect(store.values[LiveOpsReview.kCoreActions], '42');
+    expect(metered, ['core_action', 'core_action']);
   });
 
-  test('the child side never asks for a review (kids app)', () async {
-    await initLiveOps();
-    Ol1nLiveOps.review.happyMoment(ReviewService.coreAction);
-    await Future<void>.delayed(Duration.zero);
-    expect(platform.requests, 0);
+  test('the app never asks for a review by itself', () {
+    // No automatic prompt: the child often holds the device, so rating
+    // stays behind the parent gate. happyMoment would show the dialog.
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is File && f.path.endsWith('.dart')) {
+        expect(f.readAsStringSync(), isNot(contains('happyMoment')),
+            reason: f.path);
+      }
+    }
   });
 
   testWidgets('opening the parent corner does not ask for a review',

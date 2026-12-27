@@ -309,6 +309,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingDyslexiaFont => 'Fonte para dislexia (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Estatísticas anônimas';
+
+  @override
+  String get settingStatsHint =>
+      'Quais partes do app são usadas, nada que identifique você ou seu filho. Ajuda a melhorar o app.';
+
+  @override
   String get settingSeason => 'Estação no mapa';
 
   @override

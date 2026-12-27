@@ -307,6 +307,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingDyslexiaFont => '阅读障碍友好字体（OpenDyslexic）';
 
   @override
+  String get settingStats => '匿名统计';
+
+  @override
+  String get settingStatsHint => '只记录使用了应用的哪些部分，不含任何能识别您或孩子的信息。帮助改进应用。';
+
+  @override
   String get settingSeason => '地图上的季节';
 
   @override

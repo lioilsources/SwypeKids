@@ -310,6 +310,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingDyslexiaFont => 'Dyslexia-friendly font (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonymous statistics';
+
+  @override
+  String get settingStatsHint =>
+      'Which parts of the app are used, nothing that identifies you or your child. Helps improve the app.';
+
+  @override
   String get settingSeason => 'Season on the map';
 
   @override

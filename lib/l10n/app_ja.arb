@@ -93,6 +93,8 @@
   "settingMusic": "音楽",
   "settingLeftHanded": "左利き（鏡のキーボード）",
   "settingDyslexiaFont": "ディスレクシア向けフォント（OpenDyslexic）",
+  "settingStats": "匿名の利用統計",
+  "settingStatsHint": "アプリのどの部分が使われたかだけを記録し、あなたやお子さまを特定する情報は含みません。アプリの改善に役立ちます。",
   "settingSeason": "地図の季節",
   "seasonAuto": "カレンダー通り",
   "seasonSpring": "春",

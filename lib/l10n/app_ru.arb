@@ -93,6 +93,8 @@
   "settingMusic": "Музыка",
   "settingLeftHanded": "Левша (зеркальная клавиатура)",
   "settingDyslexiaFont": "Шрифт для людей с дислексией (OpenDyslexic)",
+  "settingStats": "Анонимная статистика",
+  "settingStatsHint": "Какие части приложения используются, ничего, что могло бы идентифицировать вас или ребёнка. Помогает улучшать приложение.",
   "settingSeason": "Время года на карте",
   "seasonAuto": "по календарю",
   "seasonSpring": "весна",

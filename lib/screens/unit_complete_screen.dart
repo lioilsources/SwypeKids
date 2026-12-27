@@ -111,7 +111,9 @@ class UnitCompleteScreen extends StatelessWidget {
                 ElevatedButton(
                   key: const ValueKey('play-with-pet'),
                   onPressed: () => Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(builder: (_) => playWith!())),
+                      MaterialPageRoute(
+                          settings: const RouteSettings(name: 'pet'),
+                          builder: (_) => playWith!())),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFFFD200),
                     foregroundColor: const Color(0xFF3A2E1F),

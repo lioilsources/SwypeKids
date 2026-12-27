@@ -3,7 +3,7 @@
 <!-- Max 80 lines. Details go to docs/ with one link here. Public repo: no LAN IPs, home paths or IDs. -->
 
 ## Účel
-Flutter educational game for children aged 5–9. Teaches letters and syllables by swiping across a QWERTY keyboard with emoji. Duolingo-inspired progression: lesson map with units, 1–3 stars per lesson, collectible emoji stickers per unit ("Zvěřinec"), persisted progress. Content is data-driven: one JSON content pack per language in `assets/packs/`.
+Flutter reading game that parents play with their children (not a kids app since 27. 12. 2026: Play 13+, no App Store Kids category). Teaches letters and syllables by swiping across a QWERTY keyboard with emoji. Duolingo-inspired progression: lesson map with units, 1–3 stars per lesson, collectible emoji stickers per unit ("Zvěřinec"), persisted progress. Content is data-driven: one JSON content pack per language in `assets/packs/`. Anonymous usage statistics via `ol1n_telemetry` → [docs/telemetry.md](docs/telemetry.md).
 
 ## Build a test
 ```bash
@@ -36,7 +36,7 @@ Full rules with details: [docs/CONTENT_RULES.md](docs/CONTENT_RULES.md). The mos
 - Emoji render via `EmojiArt(...)`, not `Text`; screens with stickers never settle — use `settle(tester)`.
 - Guide on any new screen = `DraggableGuide`; wrap tap targets it must not cover in `GuideAvoid`.
 - Badges never add streak-style pressure. Practice mode never writes lesson completion or stickers.
-- `docs/PRIVACY.md` must stay true: no network calls, analytics or ads without updating it.
+- `docs/PRIVACY.md` and `docs/privacy.html` must stay true: no new network calls, telemetry events or ads without updating them. The telemetry dictionary (`lib/services/telemetry_service.dart`) = `docs/telemetry.md` (test keeps them equal); pushed routes get `RouteSettings(name:)` from `kScreenRoutes`.
 
 ## Kam dál
 - `docs/GAMEPLAY.md` — gameplay and content-model design (schema v2 in §5)
@@ -47,5 +47,6 @@ Full rules with details: [docs/CONTENT_RULES.md](docs/CONTENT_RULES.md). The mos
 - `docs/MONETIZATION.md` — monetization plan (5 phases)
 - `docs/PLAN_ZVERINEC_HRA.md` — Zvěřinec play world plan
 - `docs/PLAN_VETY_KVALITA.md` — sentence quality plan; `docs/SENTENCES_REVIEW.md` — how to run a review round
-- `docs/PRIVACY.md` — privacy policy (offline, no data collection)
+- `docs/PRIVACY.md` (in-app) + `docs/privacy.html` — privacy policy (offline, anonymous statistics only)
+- `docs/telemetry.md` — anonymous statistics: event dictionary, screens, features
 - `GALLERY.md` — screenshots
