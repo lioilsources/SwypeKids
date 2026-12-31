@@ -119,8 +119,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -128,9 +127,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -740,6 +737,18 @@ abstract class AppLocalizations {
   /// **'Písmo pro dyslektiky (OpenDyslexic)'**
   String get settingDyslexiaFont;
 
+  /// Parent corner switch: anonymous usage statistics on or off. Shown only in builds that can send them.
+  ///
+  /// In cs, this message translates to:
+  /// **'Anonymní statistiky'**
+  String get settingStats;
+
+  /// No description provided for @settingStatsHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Které části appky se používají, nic, co by vás nebo dítě identifikovalo. Pomáhá appku zlepšovat.'**
+  String get settingStatsHint;
+
   /// No description provided for @settingSeason.
   ///
   /// In cs, this message translates to:
@@ -1165,6 +1174,12 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Zásady ochrany soukromí'**
   String get parentPrivacy;
+
+  /// No description provided for @rateApp.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ohodnotit appku'**
+  String get rateApp;
 }
 
 class _AppLocalizationsDelegate

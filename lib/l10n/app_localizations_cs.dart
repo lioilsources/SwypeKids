@@ -310,6 +310,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settingDyslexiaFont => 'Písmo pro dyslektiky (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonymní statistiky';
+
+  @override
+  String get settingStatsHint =>
+      'Které části appky se používají, nic, co by vás nebo dítě identifikovalo. Pomáhá appku zlepšovat.';
+
+  @override
   String get settingSeason => 'Roční období na mapě';
 
   @override
@@ -544,4 +551,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Zásady ochrany soukromí';
+
+  @override
+  String get rateApp => 'Ohodnotit appku';
 }

@@ -311,6 +311,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Lukihäiriöystävällinen kirjasin (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonyymit tilastot';
+
+  @override
+  String get settingStatsHint =>
+      'Mitä sovelluksen osia käytetään, ei mitään, mikä tunnistaa sinut tai lapsesi. Auttaa parantamaan sovellusta.';
+
+  @override
   String get settingSeason => 'Vuodenaika kartalla';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Tietosuojakäytäntö';
+
+  @override
+  String get rateApp => 'Arvioi sovellus';
 }

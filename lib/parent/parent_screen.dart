@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:ol1n_telemetry/ol1n_telemetry.dart';
 
 import '../audio/audio_service.dart';
 import '../data/czech_vocative.dart';
@@ -11,6 +12,7 @@ import '../services/achievement_service.dart';
 import '../services/pack_service.dart';
 import '../services/profile_service.dart';
 import '../services/progress_service.dart';
+import '../services/review_service.dart';
 import '../services/session_service.dart';
 import '../services/settings_service.dart';
 import '../world/world_clock.dart';
@@ -23,7 +25,8 @@ import 'store_debug_panel.dart';
 enum LetterStatus { unseen, practicing, mastered }
 
 /// Rodičovský koutek: přehled, mřížka písmen, doporučení pro doma, metoda,
-/// nastavení. Vše čte lokální postup — žádná síť, žádný tracking.
+/// nastavení. Vše čte lokální postup; ven jdou jen anonymní statistiky
+/// (docs/telemetry.md), které se tu dají vypnout.
 class ParentScreen extends StatefulWidget {
   final Language language;
 
@@ -126,9 +129,19 @@ class _ParentScreenState extends State<ParentScreen> {
                       title: Text(context.l.parentPrivacy, style: _body),
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
+                            settings: const RouteSettings(name: 'privacy'),
                             builder: (_) => const PrivacyPolicyScreen()),
                       ),
                     ),
+                    if (ReviewService.supported)
+                      ListTile(
+                        key: const Key('rate-app'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.star_outline,
+                            color: Color(0xFFA0C4FF)),
+                        title: Text(context.l.rateApp, style: _body),
+                        onTap: ReviewService.openStorePage,
+                      ),
                     // Obchod je vypnutý (StoreConfig) — žádná záložka. Jen
                     // v debug buildu přepínač na vyzkoušení zámků.
                     if (kDebugMode)
@@ -314,27 +327,27 @@ class _ParentScreenState extends State<ParentScreen> {
       );
 
   static TextStyle get _valueStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 18,
-    fontWeight: FontWeight.w900,
-    color: Color(0xFFFFD200),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 18,
+        fontWeight: FontWeight.w900,
+        color: Color(0xFFFFD200),
+      );
   static TextStyle get _labelStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 12,
-    fontWeight: FontWeight.w700,
-    color: Colors.white.withValues(alpha: 0.55),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        color: Colors.white.withValues(alpha: 0.55),
+      );
   static TextStyle get _bodyStyle => TextStyle(
-    fontFamily: kFont,
-    fontFamilyFallback: kFontFallback,
-    fontSize: 14,
-    fontWeight: FontWeight.w700,
-    height: 1.4,
-    color: Colors.white.withValues(alpha: 0.85),
-  );
+        fontFamily: kFont,
+        fontFamilyFallback: kFontFallback,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        height: 1.4,
+        color: Colors.white.withValues(alpha: 0.85),
+      );
 }
 
 TextStyle get _body => TextStyle(
@@ -345,7 +358,7 @@ TextStyle get _body => TextStyle(
     );
 
 /// Zásady ochrany soukromí přímo v aplikaci (vyžaduje Google Play). Text je
-/// `docs/PRIVACY.md` z assetů: aplikace nemá síť ani odkazy ven.
+/// `docs/PRIVACY.md` z assetů: zobrazí se i offline, bez odkazů ven.
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
@@ -442,7 +455,10 @@ class _ParentSettingsState extends State<ParentSettings> {
             '🫲',
             context.l.settingLeftHanded,
             SettingsService.instance.leftHanded,
-            (v) => SettingsService.instance.leftHanded = v),
+            (v) {
+          if (v) Telemetry.feature('left_handed');
+          SettingsService.instance.leftHanded = v;
+        }),
         toggle(
             'pet-rounds-toggle',
             '✏️',
@@ -454,7 +470,34 @@ class _ParentSettingsState extends State<ParentSettings> {
             '🔤',
             context.l.settingDyslexiaFont,
             SettingsService.instance.dyslexiaFont,
-            (v) => SettingsService.instance.dyslexiaFont = v),
+            (v) {
+          if (v) Telemetry.feature('dyslexia_font');
+          SettingsService.instance.dyslexiaFont = v;
+        }),
+        // Anonymous statistics (docs/telemetry.md): shown only in a build
+        // that can send them; off wipes the queue at once.
+        if (Telemetry.isConfigured)
+          SwitchListTile(
+            key: const ValueKey('stats-toggle'),
+            value: Telemetry.isEnabled,
+            onChanged: (v) async {
+              await Telemetry.setEnabled(v);
+              if (mounted) setState(() {});
+            },
+            activeThumbColor: const Color(0xFFFFD200),
+            contentPadding: EdgeInsets.zero,
+            title: Text('📊  ${context.l.settingStats}',
+                style: TextStyle(
+                    fontFamily: kFont,
+                    fontFamilyFallback: kFontFallback,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white)),
+            subtitle: Text(context.l.settingStatsHint,
+                style: TextStyle(
+                    fontFamily: kFont,
+                    fontFamilyFallback: kFontFallback,
+                    color: Colors.white.withValues(alpha: 0.7))),
+          ),
         const SizedBox(height: 8),
         Text(context.l.settingTimeLimit,
             style: TextStyle(
@@ -481,7 +524,10 @@ class _ParentSettingsState extends State<ParentSettings> {
                         label: Text(
                             m == 0 ? context.l.noLimit : context.l.minutes(m)),
                         selected: settings.sessionLimitMin == m,
-                        onSelected: (_) => settings.sessionLimitMin = m,
+                        onSelected: (_) {
+                          if (m > 0) Telemetry.feature('time_limit');
+                          settings.sessionLimitMin = m;
+                        },
                       ),
                   ],
                 ),
@@ -538,6 +584,38 @@ class _ParentSettingsState extends State<ParentSettings> {
           ),
         ),
         const SizedBox(height: 14),
+        // Jazyk rodiny: menu a nápověda v řeči, které rozumějí rodiče
+        // (děti se učí číst česky, rodina mluví ukrajinsky). Jeden pro
+        // celou rodinu — menu čtou rodiče, ne dítě.
+        DropdownButtonFormField<String>(
+          key: const ValueKey('home-language'),
+          initialValue:
+              kHomeLanguages.contains(ProfileService.instance.home.value)
+                  ? ProfileService.instance.home.value
+                  : '',
+          isExpanded: true,
+          dropdownColor: const Color(0xFF1A1A2E),
+          style: TextStyle(
+              fontFamily: kFont,
+              fontFamilyFallback: kFontFallback,
+              color: Colors.white),
+          decoration: InputDecoration(
+            labelText: context.l.homeLanguageLabel,
+            isDense: true,
+          ),
+          items: [
+            DropdownMenuItem(
+                value: '', child: Text(context.l.homeLanguageSame)),
+            for (final code in kHomeLanguages)
+              DropdownMenuItem(
+                value: code,
+                child:
+                    Text('${homeLanguageFlag(code)} ${homeLanguageName(code)}'),
+              ),
+          ],
+          onChanged: (v) => ProfileService.instance.setHome(v ?? ''),
+        ),
+        const SizedBox(height: 14),
         Text(context.l.profilesTitle,
             style: TextStyle(
                 fontFamily: kFont,
@@ -573,36 +651,6 @@ class _ParentSettingsState extends State<ParentSettings> {
                     onChanged: (v) => ProfileService.instance.setCalled(
                         p.id, v.trim() == czechVocative(p.name) ? '' : v),
                   ),
-                // Jazyk rodiny: menu a nápověda v řeči, které doma rozumějí
-                // (dítě se učí číst česky, rodina mluví ukrajinsky).
-                DropdownButtonFormField<String>(
-                  key: ValueKey('home-${p.id}'),
-                  initialValue: kHomeLanguages.contains(p.home) ? p.home : '',
-                  isExpanded: true,
-                  dropdownColor: const Color(0xFF1A1A2E),
-                  style: TextStyle(
-                      fontFamily: kFont,
-                      fontFamilyFallback: kFontFallback,
-                      color: Colors.white),
-                  decoration: InputDecoration(
-                    labelText: context.l.homeLanguageLabel,
-                    isDense: true,
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                        value: '', child: Text(context.l.homeLanguageSame)),
-                    for (final code in kHomeLanguages)
-                      DropdownMenuItem(
-                        value: code,
-                        child: Text(
-                            '${homeLanguageFlag(code)} ${homeLanguageName(code)}'),
-                      ),
-                  ],
-                  onChanged: (v) {
-                    ProfileService.instance.setHome(p.id, v ?? '');
-                    setState(() {});
-                  },
-                ),
               ],
             ),
             trailing: ProfileService.instance.profiles.length > 1

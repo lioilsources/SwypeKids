@@ -331,6 +331,7 @@ class _PetScreenState extends State<PetScreen> {
       return;
     }
     final stars = await Navigator.of(context).push<int>(MaterialPageRoute(
+      settings: const RouteSettings(name: 'game'),
       builder: (_) => GameScreen(
         pack: _pack,
         unitIndex: widget.unitIndex,

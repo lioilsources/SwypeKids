@@ -93,6 +93,8 @@
   "settingMusic": "ಸಂಗೀತ",
   "settingLeftHanded": "ಎಡಗೈ (ಪ್ರತಿಬಿಂಬಿತ ಕೀಬೋರ್ಡ್)",
   "settingDyslexiaFont": "ಡಿಸ್ಲೆಕ್ಸಿಯಾ ಸ್ನೇಹಿ ಫಾಂಟ್ (OpenDyslexic)",
+  "settingStats": "ಅನಾಮಧೇಯ ಅಂಕಿಅಂಶಗಳು",
+  "settingStatsHint": "ಆ್ಯಪ್‌ನ ಯಾವ ಭಾಗಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ, ನಿಮ್ಮನ್ನು ಅಥವಾ ನಿಮ್ಮ ಮಗುವನ್ನು ಗುರುತಿಸುವ ಯಾವುದೂ ಇಲ್ಲ. ಆ್ಯಪ್ ಉತ್ತಮಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
   "settingSeason": "ನಕ್ಷೆಯಲ್ಲಿ ಋತು",
   "seasonAuto": "ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ",
   "seasonSpring": "ವಸಂತ",
@@ -163,5 +165,6 @@
   "storeDebugForget": "ಖರೀದಿಗಳನ್ನು ಮರೆಯಿರಿ",
   "homeLanguageLabel": "ಕುಟುಂಬದ ಭಾಷೆ (ಮೆನು ಮತ್ತು ಸುಳಿವುಗಳು)",
   "homeLanguageSame": "ಆಟದ ಭಾಷೆಯಂತೆಯೇ",
-  "parentPrivacy": "ಗೌಪ್ಯತಾ ನೀತಿ"
+  "parentPrivacy": "ಗೌಪ್ಯತಾ ನೀತಿ",
+  "rateApp": "ಆ್ಯಪ್‌ಗೆ ರೇಟ್ ಮಾಡಿ"
 }

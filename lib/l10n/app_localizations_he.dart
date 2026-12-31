@@ -308,6 +308,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get settingDyslexiaFont => 'גופן ידידותי לדיסלקציה (OpenDyslexic)';
 
   @override
+  String get settingStats => 'סטטיסטיקות אנונימיות';
+
+  @override
+  String get settingStatsHint =>
+      'אילו חלקים באפליקציה בשימוש, שום דבר שמזהה אתכם או את ילדכם. עוזר לשפר את האפליקציה.';
+
+  @override
   String get settingSeason => 'עונה במפה';
 
   @override
@@ -541,4 +548,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'מדיניות פרטיות';
+
+  @override
+  String get rateApp => 'דירוג האפליקציה';
 }

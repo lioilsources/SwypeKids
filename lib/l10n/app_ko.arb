@@ -93,6 +93,8 @@
   "settingMusic": "음악",
   "settingLeftHanded": "왼손잡이 (좌우 반전 키보드)",
   "settingDyslexiaFont": "난독증 친화 글꼴 (OpenDyslexic)",
+  "settingStats": "익명 통계",
+  "settingStatsHint": "앱의 어떤 부분이 쓰이는지만 확인하며, 보호자님이나 자녀를 식별하는 정보는 없어요. 앱 개선에 도움이 돼요.",
   "settingSeason": "지도의 계절",
   "seasonAuto": "달력에 맞춤",
   "seasonSpring": "봄",
@@ -163,5 +165,6 @@
   "storeDebugForget": "구매 기록 지우기",
   "homeLanguageLabel": "가족 언어 (메뉴와 도움말)",
   "homeLanguageSame": "게임 언어와 같게",
-  "parentPrivacy": "개인정보 처리방침"
+  "parentPrivacy": "개인정보 처리방침",
+  "rateApp": "앱 평가하기"
 }

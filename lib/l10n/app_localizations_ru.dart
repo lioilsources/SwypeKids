@@ -311,6 +311,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Шрифт для людей с дислексией (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Анонимная статистика';
+
+  @override
+  String get settingStatsHint =>
+      'Какие части приложения используются, ничего, что могло бы идентифицировать вас или ребёнка. Помогает улучшать приложение.';
+
+  @override
   String get settingSeason => 'Время года на карте';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get rateApp => 'Оценить приложение';
 }

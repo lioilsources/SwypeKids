@@ -23,9 +23,9 @@ class ChildProfile {
   /// Průvodce, kterého si dítě vybralo.
   final Guide guide;
 
-  /// Jazyk rodiny: kód jazyka rozhraní (`uk`, `vi`…), když se liší od
-  /// jazyka, ve kterém se dítě učí číst. Prázdné = rozhraní v jazyce hry.
-  final String home;
+  /// Jazyk rodiny ze starších verzí (≤ 2.17.1 patřil profilu). Čte se jen
+  /// kvůli převodu na [ProfileService.home]; neukládá se.
+  final String legacyHome;
 
   const ChildProfile({
     required this.id,
@@ -33,17 +33,15 @@ class ChildProfile {
     required this.avatar,
     this.called = '',
     this.guide = Guide.panda,
-    this.home = '',
+    this.legacyHome = '',
   });
 
-  ChildProfile copyWith({String? called, Guide? guide, String? home}) =>
-      ChildProfile(
+  ChildProfile copyWith({String? called, Guide? guide}) => ChildProfile(
         id: id,
         name: name,
         avatar: avatar,
         called: called ?? this.called,
         guide: guide ?? this.guide,
-        home: home ?? this.home,
       );
 
   factory ChildProfile.fromJson(Map<String, dynamic> json) => ChildProfile(
@@ -52,7 +50,7 @@ class ChildProfile {
         avatar: json['avatar'] as String? ?? ProfileService.defaultAvatar,
         called: json['called'] as String? ?? '',
         guide: Guide.fromName(json['guide'] as String?),
-        home: json['home'] as String? ?? '',
+        legacyHome: json['home'] as String? ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -61,7 +59,6 @@ class ChildProfile {
         'avatar': avatar,
         if (called.isNotEmpty) 'called': called,
         if (guide != Guide.panda) 'guide': guide.name,
-        if (home.isNotEmpty) 'home': home,
       };
 
   /// Jak dítě oslovit v daném jazyce: čeština 5. pádem (ruční tvar má
@@ -82,6 +79,7 @@ class ProfileService {
 
   static const _kProfiles = 'sk.profiles';
   static const _kActive = 'sk.activeProfile';
+  static const _kFamilyLanguage = 'sk.familyLanguage';
   // Starší jednoprofilové klíče (v2.4.1) — převedou se na profil 1.
   static const _kLegacyOnboarded = 'sk.profile.onboarded';
   static const _kLegacyName = 'sk.profile.name';
@@ -110,21 +108,19 @@ class ProfileService {
   /// Průvodce aktivního dítěte; mění se při přepnutí profilu i výběru.
   final ValueNotifier<Guide> guide = ValueNotifier(Guide.panda);
 
-  /// Jazyk rodiny aktivního dítěte (prázdné = rozhraní v jazyce hry).
+  /// Jazyk rodiny: kód jazyka rozhraní (`uk`, `vi`…), kterým rozumějí
+  /// rodiče. Patří celé rodině (všem sourozencům), ne profilu — menu
+  /// a koutek čtou rodiče. Prázdné = rozhraní v jazyce hry.
   final ValueNotifier<String> home = ValueNotifier('');
 
   void _syncGuide() {
     guide.value = active?.guide ?? Guide.panda;
-    home.value = active?.home ?? '';
   }
 
-  /// Rodič nastavil profilu [id] jazyk rodiny; prázdné = jazyk hry.
-  void setHome(int id, String code) {
-    _profiles = [
-      for (final p in _profiles) p.id == id ? p.copyWith(home: code) : p,
-    ];
-    _persist();
-    _syncGuide();
+  /// Rodič nastavil jazyk rodiny; prázdné = jazyk hry.
+  void setHome(String code) {
+    home.value = code;
+    _prefs?.setString(_kFamilyLanguage, code);
   }
 
   /// Dítě si v profilu vybralo jiného průvodce.
@@ -143,9 +139,7 @@ class ProfileService {
   void setCalled(int id, String called) {
     _profiles = [
       for (final p in _profiles)
-        p.id == id
-            ? p.copyWith(called: called.trim())
-            : p,
+        p.id == id ? p.copyWith(called: called.trim()) : p,
     ];
     _persist();
   }
@@ -178,8 +172,20 @@ class ProfileService {
       s._persist();
     }
     s._activeId = prefs.getInt(_kActive) ?? (s._profiles.firstOrNull?.id ?? 1);
-    if (!s._profiles.any((p) => p.id == s._activeId) && s._profiles.isNotEmpty) {
+    if (!s._profiles.any((p) => p.id == s._activeId) &&
+        s._profiles.isNotEmpty) {
       s._activeId = s._profiles.first.id;
+    }
+    s.home.value = prefs.getString(_kFamilyLanguage) ?? '';
+    // ≤ 2.17.1: jazyk rodiny byl v profilu → jeden pro celou rodinu
+    // (přednost má aktivní dítě, pak první, které ho mělo).
+    final legacy = [
+      ...s._profiles.where((p) => p.id == s._activeId),
+      ...s._profiles,
+    ].map((p) => p.legacyHome).where((h) => h.isNotEmpty);
+    if (legacy.isNotEmpty) {
+      if (!prefs.containsKey(_kFamilyLanguage)) s.setHome(legacy.first);
+      s._persist(); // uloží profily už bez jazyka
     }
     s._syncGuide();
   }
@@ -193,8 +199,9 @@ class ProfileService {
     final id = _profiles.isEmpty
         ? 1
         : _profiles.map((p) => p.id).reduce((a, b) => a > b ? a : b) + 1;
-    final profile =
-        ChildProfile(id: id, name: name.trim(), avatar: avatar, home: home);
+    final profile = ChildProfile(id: id, name: name.trim(), avatar: avatar);
+    // Úvod nabízí jazyk rodiny předvyplněný; volba platí pro celou rodinu.
+    setHome(home);
     _profiles = [..._profiles, profile];
     _activeId = id;
     _persist();
@@ -212,7 +219,10 @@ class ProfileService {
   /// Smaže profil (postup v ProgressService maže volající). Aktivní se
   /// přepne na první zbývající.
   void remove(int id) {
-    _profiles = [for (final p in _profiles) if (p.id != id) p];
+    _profiles = [
+      for (final p in _profiles)
+        if (p.id != id) p
+    ];
     if (_activeId == id) _activeId = _profiles.firstOrNull?.id ?? 1;
     _persist();
   }

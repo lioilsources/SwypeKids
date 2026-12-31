@@ -93,6 +93,8 @@
   "settingMusic": "संगीत",
   "settingLeftHanded": "बायाँ हाथ (उलटा कीबोर्ड)",
   "settingDyslexiaFont": "डिस्लेक्सिया के लिए अनुकूल फ़ॉन्ट (OpenDyslexic)",
+  "settingStats": "गुमनाम आँकड़े",
+  "settingStatsHint": "ऐप के कौन-से हिस्से इस्तेमाल होते हैं, ऐसा कुछ नहीं जो आपकी या आपके बच्चे की पहचान बताए। ऐप को बेहतर बनाने में मदद करता है।",
   "settingSeason": "नक्शे पर मौसम",
   "seasonAuto": "कैलेंडर के अनुसार",
   "seasonSpring": "वसंत",
@@ -163,5 +165,6 @@
   "storeDebugForget": "खरीदारी भूल जाएँ",
   "homeLanguageLabel": "परिवार की भाषा (मेनू और संकेत)",
   "homeLanguageSame": "खेल की भाषा जैसी ही",
-  "parentPrivacy": "गोपनीयता नीति"
+  "parentPrivacy": "गोपनीयता नीति",
+  "rateApp": "ऐप को रेट करें"
 }

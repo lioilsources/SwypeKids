@@ -93,6 +93,8 @@
   "settingMusic": "Musiikki",
   "settingLeftHanded": "Vasenkätinen (peilattu näppäimistö)",
   "settingDyslexiaFont": "Lukihäiriöystävällinen kirjasin (OpenDyslexic)",
+  "settingStats": "Anonyymit tilastot",
+  "settingStatsHint": "Mitä sovelluksen osia käytetään, ei mitään, mikä tunnistaa sinut tai lapsesi. Auttaa parantamaan sovellusta.",
   "settingSeason": "Vuodenaika kartalla",
   "seasonAuto": "kalenterin mukaan",
   "seasonSpring": "kevät",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Unohda ostot",
   "homeLanguageLabel": "Perheen kieli (valikot ja vihjeet)",
   "homeLanguageSame": "Sama kuin pelin kieli",
-  "parentPrivacy": "Tietosuojakäytäntö"
+  "parentPrivacy": "Tietosuojakäytäntö",
+  "rateApp": "Arvioi sovellus"
 }

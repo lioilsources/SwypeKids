@@ -93,6 +93,8 @@
   "settingMusic": "Musik",
   "settingLeftHanded": "Kidal (papan ketik dicerminkan)",
   "settingDyslexiaFont": "Font ramah disleksia (OpenDyslexic)",
+  "settingStats": "Statistik anonim",
+  "settingStatsHint": "Bagian aplikasi mana yang digunakan, tanpa hal yang mengidentifikasi Anda atau anak Anda. Membantu menyempurnakan aplikasi.",
   "settingSeason": "Musim di peta",
   "seasonAuto": "sesuai kalender",
   "seasonSpring": "semi",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Lupakan pembelian",
   "homeLanguageLabel": "Bahasa keluarga (menu dan petunjuk)",
   "homeLanguageSame": "Sama dengan bahasa permainan",
-  "parentPrivacy": "Kebijakan privasi"
+  "parentPrivacy": "Kebijakan privasi",
+  "rateApp": "Beri nilai aplikasi"
 }

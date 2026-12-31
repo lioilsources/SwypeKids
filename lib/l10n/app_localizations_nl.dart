@@ -311,6 +311,13 @@ class AppLocalizationsNl extends AppLocalizations {
       'Dyslexievriendelijk lettertype (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonieme statistieken';
+
+  @override
+  String get settingStatsHint =>
+      'Welke onderdelen van de app worden gebruikt, niets wat u of uw kind identificeert. Helpt om de app te verbeteren.';
+
+  @override
   String get settingSeason => 'Seizoen op de kaart';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Privacybeleid';
+
+  @override
+  String get rateApp => 'Beoordeel de app';
 }

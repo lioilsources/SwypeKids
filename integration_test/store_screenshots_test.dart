@@ -82,7 +82,7 @@ Future<ContentPack> _seed() async {
   profiles.complete(avatar: '🐸', name: second);
   profiles.switchTo(1);
   profiles.setGuide(1, Guide.panda);
-  if (_ui != _lang.name) profiles.setHome(1, _ui);
+  if (_ui != _lang.name) profiles.setHome(_ui);
   await ProgressService.init(profile: 1);
   await SettingsService.instance.load();
   await SessionService.instance.load();

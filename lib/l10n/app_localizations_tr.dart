@@ -310,6 +310,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingDyslexiaFont => 'Disleksi dostu yazı tipi (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonim istatistikler';
+
+  @override
+  String get settingStatsHint =>
+      'Uygulamanın hangi bölümlerinin kullanıldığı, sizi veya çocuğunuzu tanımlayan hiçbir şey yok. Uygulamayı geliştirmeye yardımcı olur.';
+
+  @override
   String get settingSeason => 'Haritada mevsim';
 
   @override
@@ -544,4 +551,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Gizlilik politikası';
+
+  @override
+  String get rateApp => 'Uygulamayı değerlendir';
 }

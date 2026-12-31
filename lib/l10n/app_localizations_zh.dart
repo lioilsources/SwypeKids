@@ -307,6 +307,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingDyslexiaFont => '阅读障碍友好字体（OpenDyslexic）';
 
   @override
+  String get settingStats => '匿名统计';
+
+  @override
+  String get settingStatsHint => '只记录使用了应用的哪些部分，不含任何能识别您或孩子的信息。帮助改进应用。';
+
+  @override
   String get settingSeason => '地图上的季节';
 
   @override
@@ -538,6 +544,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get parentPrivacy => '隐私政策';
+
+  @override
+  String get rateApp => '为应用评分';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -843,6 +852,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingDyslexiaFont => '閱讀障礙友善字體（OpenDyslexic）';
 
   @override
+  String get settingStats => '匿名統計';
+
+  @override
+  String get settingStatsHint => '只統計使用了應用程式的哪些部分，不含任何可識別您或您孩子身分的資訊。有助於改進應用程式。';
+
+  @override
   String get settingSeason => '地圖上的季節';
 
   @override
@@ -1074,4 +1089,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get parentPrivacy => '隱私權政策';
+
+  @override
+  String get rateApp => '為應用程式評分';
 }

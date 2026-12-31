@@ -93,6 +93,8 @@
   "settingMusic": "ସଙ୍ଗୀତ",
   "settingLeftHanded": "ବାଁହାତୀ (ଓଲଟା କୀବୋର୍ଡ)",
   "settingDyslexiaFont": "ଡିସଲେକ୍ସିଆ-ଅନୁକୂଳ ଫଣ୍ଟ (OpenDyslexic)",
+  "settingStats": "ଅଜ୍ଞାତ ପରିସଂଖ୍ୟାନ",
+  "settingStatsHint": "ଆପ୍‌ର କେଉଁ ଅଂଶ ବ୍ୟବହୃତ ହୁଏ, ଆପଣଙ୍କୁ କିମ୍ବା ଆପଣଙ୍କ ପିଲାକୁ ଚିହ୍ନଟ କରୁଥିବା କିଛି ନୁହେଁ। ଆପ୍ ଉନ୍ନତ କରିବାରେ ସାହାଯ୍ୟ କରେ।",
   "settingSeason": "ମାନଚିତ୍ରରେ ଋତୁ",
   "seasonAuto": "କ୍ୟାଲେଣ୍ଡର ଅନୁସାରେ",
   "seasonSpring": "ବସନ୍ତ",
@@ -163,5 +165,6 @@
   "storeDebugForget": "କ୍ରୟ ଭୁଲିଯାଅ",
   "homeLanguageLabel": "ପରିବାରର ଭାଷା (ମେନୁ ଓ ସୂଚନା)",
   "homeLanguageSame": "ଖେଳ ଭାଷା ଭଳି ହିଁ",
-  "parentPrivacy": "ଗୋପନୀୟତା ନୀତି"
+  "parentPrivacy": "ଗୋପନୀୟତା ନୀତି",
+  "rateApp": "ଆପ୍‌କୁ ରେଟ୍ କରନ୍ତୁ"
 }

@@ -309,6 +309,13 @@ class AppLocalizationsPa extends AppLocalizations {
   String get settingDyslexiaFont => 'ਡਿਸਲੈਕਸੀਆ-ਅਨੁਕੂਲ ਫੌਂਟ (OpenDyslexic)';
 
   @override
+  String get settingStats => 'ਗੁਮਨਾਮ ਅੰਕੜੇ';
+
+  @override
+  String get settingStatsHint =>
+      'ਐਪ ਦੇ ਕਿਹੜੇ ਹਿੱਸੇ ਵਰਤੇ ਜਾਂਦੇ ਹਨ, ਤੁਹਾਡੀ ਜਾਂ ਤੁਹਾਡੇ ਬੱਚੇ ਦੀ ਪਛਾਣ ਕਰਨ ਵਾਲਾ ਕੁਝ ਨਹੀਂ। ਐਪ ਨੂੰ ਬਿਹਤਰ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।';
+
+  @override
   String get settingSeason => 'ਨਕਸ਼ੇ ’ਤੇ ਰੁੱਤ';
 
   @override
@@ -543,4 +550,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'ਪਰਦੇਦਾਰੀ ਨੀਤੀ';
+
+  @override
+  String get rateApp => 'ਐਪ ਨੂੰ ਰੇਟ ਕਰੋ';
 }

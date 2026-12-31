@@ -93,6 +93,8 @@
   "settingMusic": "Música",
   "settingLeftHanded": "Zurdo (teclado en espejo)",
   "settingDyslexiaFont": "Letra para dislexia (OpenDyslexic)",
+  "settingStats": "Estadísticas anónimas",
+  "settingStatsHint": "Qué partes de la app se usan, nada que os identifique a ti o a tu hijo. Ayuda a mejorar la app.",
   "settingSeason": "Estación en el mapa",
   "seasonAuto": "según el calendario",
   "seasonSpring": "primavera",
@@ -266,5 +268,6 @@
   "storeDebugForget": "Olvidar compras",
   "homeLanguageLabel": "Idioma de la familia (menús y ayudas)",
   "homeLanguageSame": "El mismo que el del juego",
-  "parentPrivacy": "Política de privacidad"
+  "parentPrivacy": "Política de privacidad",
+  "rateApp": "Valorar la app"
 }

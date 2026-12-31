@@ -93,6 +93,8 @@
   "settingMusic": "מוזיקה",
   "settingLeftHanded": "שמאלי (מקלדת הפוכה)",
   "settingDyslexiaFont": "גופן ידידותי לדיסלקציה (OpenDyslexic)",
+  "settingStats": "סטטיסטיקות אנונימיות",
+  "settingStatsHint": "אילו חלקים באפליקציה בשימוש, שום דבר שמזהה אתכם או את ילדכם. עוזר לשפר את האפליקציה.",
   "settingSeason": "עונה במפה",
   "seasonAuto": "לפי לוח השנה",
   "seasonSpring": "אביב",
@@ -163,5 +165,6 @@
   "storeDebugForget": "שכחו רכישות",
   "homeLanguageLabel": "שפת המשפחה (תפריטים ורמזים)",
   "homeLanguageSame": "כמו שפת המשחק",
-  "parentPrivacy": "מדיניות פרטיות"
+  "parentPrivacy": "מדיניות פרטיות",
+  "rateApp": "דירוג האפליקציה"
 }

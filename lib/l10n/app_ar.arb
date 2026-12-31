@@ -93,6 +93,8 @@
   "settingMusic": "الموسيقى",
   "settingLeftHanded": "أعسر (لوحة مفاتيح معكوسة)",
   "settingDyslexiaFont": "خط مناسب لعسر القراءة (OpenDyslexic)",
+  "settingStats": "إحصاءات مجهولة",
+  "settingStatsHint": "أي أجزاء التطبيق تُستخدم، دون أي شيء يحدّد هويتك أو هوية طفلك. يساعد في تحسين التطبيق.",
   "settingSeason": "الفصل على الخريطة",
   "seasonAuto": "حسب التقويم",
   "seasonSpring": "الربيع",
@@ -163,5 +165,6 @@
   "storeDebugForget": "نسيان المشتريات",
   "homeLanguageLabel": "لغة العائلة (القوائم والتلميحات)",
   "homeLanguageSame": "نفس لغة اللعبة",
-  "parentPrivacy": "سياسة الخصوصية"
+  "parentPrivacy": "سياسة الخصوصية",
+  "rateApp": "قيّم التطبيق"
 }

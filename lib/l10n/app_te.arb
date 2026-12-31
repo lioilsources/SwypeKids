@@ -93,6 +93,8 @@
   "settingMusic": "సంగీతం",
   "settingLeftHanded": "ఎడమచేతివాటం (ప్రతిబింబ కీబోర్డ్)",
   "settingDyslexiaFont": "డిస్లెక్సియాకు అనుకూల ఫాంట్ (OpenDyslexic)",
+  "settingStats": "అనామక గణాంకాలు",
+  "settingStatsHint": "యాప్‌లోని ఏ భాగాలను ఉపయోగిస్తున్నారు, మిమ్మల్ని లేదా మీ బిడ్డను గుర్తించే ఏదీ ఉండదు. యాప్‌ను మెరుగుపరచడానికి సహాయపడుతుంది.",
   "settingSeason": "మ్యాప్‌లో రుతువు",
   "seasonAuto": "క్యాలెండర్ ప్రకారం",
   "seasonSpring": "వసంతం",
@@ -163,5 +165,6 @@
   "storeDebugForget": "కొనుగోళ్లను మరచిపోండి",
   "homeLanguageLabel": "కుటుంబ భాష (మెనూలు, సూచనలు)",
   "homeLanguageSame": "ఆట భాషలాగే",
-  "parentPrivacy": "గోప్యతా విధానం"
+  "parentPrivacy": "గోప్యతా విధానం",
+  "rateApp": "యాప్‌కు రేటింగ్ ఇవ్వండి"
 }

@@ -311,6 +311,13 @@ class AppLocalizationsTe extends AppLocalizations {
       'డిస్లెక్సియాకు అనుకూల ఫాంట్ (OpenDyslexic)';
 
   @override
+  String get settingStats => 'అనామక గణాంకాలు';
+
+  @override
+  String get settingStatsHint =>
+      'యాప్‌లోని ఏ భాగాలను ఉపయోగిస్తున్నారు, మిమ్మల్ని లేదా మీ బిడ్డను గుర్తించే ఏదీ ఉండదు. యాప్‌ను మెరుగుపరచడానికి సహాయపడుతుంది.';
+
+  @override
   String get settingSeason => 'మ్యాప్‌లో రుతువు';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'గోప్యతా విధానం';
+
+  @override
+  String get rateApp => 'యాప్‌కు రేటింగ్ ఇవ్వండి';
 }

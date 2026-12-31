@@ -257,6 +257,7 @@ class LessonMapScreenState extends State<LessonMapScreen> {
     AudioService.instance.setAmbient(null); // během kola je ticho (jen hra)
     AudioService.instance.setMusic(false);
     await Navigator.of(context).push(MaterialPageRoute(
+      settings: const RouteSettings(name: 'game'),
       builder: (_) => GameScreen(
         pack: pack,
         unitIndex: unitIndex,
@@ -283,6 +284,7 @@ class LessonMapScreenState extends State<LessonMapScreen> {
     AudioService.instance.setAmbient(null);
     AudioService.instance.setMusic(false);
     final stars = await Navigator.of(context).push<int>(MaterialPageRoute(
+      settings: const RouteSettings(name: 'game'),
       builder: (_) => GameScreen(
         pack: _pack!,
         unitIndex: 0,
@@ -313,6 +315,7 @@ class LessonMapScreenState extends State<LessonMapScreen> {
     AudioService.instance.setAmbient(null);
     AudioService.instance.setMusic(false);
     await Navigator.of(context).push(MaterialPageRoute(
+      settings: const RouteSettings(name: 'game'),
       builder: (_) => GameScreen(
         pack: _pack!,
         unitIndex: 0,

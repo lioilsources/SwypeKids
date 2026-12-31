@@ -311,6 +311,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settingDyslexiaFont => 'Diszlexiabarát betűtípus (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Névtelen statisztika';
+
+  @override
+  String get settingStatsHint =>
+      'Az alkalmazás mely részeit használják, semmi, ami azonosítaná Önt vagy gyermekét. Segít az alkalmazás fejlesztésében.';
+
+  @override
   String get settingSeason => 'Évszak a térképen';
 
   @override
@@ -546,4 +553,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Adatvédelmi irányelvek';
+
+  @override
+  String get rateApp => 'Az alkalmazás értékelése';
 }

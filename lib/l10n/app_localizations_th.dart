@@ -310,6 +310,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'แบบอักษรสำหรับผู้มีภาวะดิสเล็กเซีย (OpenDyslexic)';
 
   @override
+  String get settingStats => 'สถิติแบบไม่ระบุตัวตน';
+
+  @override
+  String get settingStatsHint =>
+      'ดูว่ามีการใช้ส่วนใดของแอปบ้าง โดยไม่มีสิ่งที่ระบุตัวตนของคุณหรือบุตรหลาน ช่วยปรับปรุงแอป';
+
+  @override
   String get settingSeason => 'ฤดูบนแผนที่';
 
   @override
@@ -543,4 +550,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'นโยบายความเป็นส่วนตัว';
+
+  @override
+  String get rateApp => 'ให้คะแนนแอป';
 }

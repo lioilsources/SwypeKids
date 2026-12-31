@@ -309,6 +309,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settingDyslexiaFont => 'Skrifttype til ordblinde (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonym statistik';
+
+  @override
+  String get settingStatsHint =>
+      'Hvilke dele af appen der bruges, intet der identificerer dig eller dit barn. Hjælper med at forbedre appen.';
+
+  @override
   String get settingSeason => 'Årstid på kortet';
 
   @override
@@ -543,4 +550,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Privatlivspolitik';
+
+  @override
+  String get rateApp => 'Bedøm appen';
 }

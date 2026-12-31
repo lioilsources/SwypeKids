@@ -311,6 +311,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get settingDyslexiaFont => 'Γραμματοσειρά για δυσλεξία (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Ανώνυμα στατιστικά';
+
+  @override
+  String get settingStatsHint =>
+      'Ποια μέρη της εφαρμογής χρησιμοποιούνται, τίποτα που να σας αναγνωρίζει εσάς ή το παιδί σας. Βοηθά να βελτιωθεί η εφαρμογή.';
+
+  @override
   String get settingSeason => 'Εποχή στον χάρτη';
 
   @override
@@ -546,4 +553,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Πολιτική απορρήτου';
+
+  @override
+  String get rateApp => 'Αξιολόγηση της εφαρμογής';
 }

@@ -93,6 +93,8 @@
   "settingMusic": "Hudba",
   "settingLeftHanded": "Ľavák (zrkadlená klávesnica)",
   "settingDyslexiaFont": "Písmo pre dyslektikov (OpenDyslexic)",
+  "settingStats": "Anonymné štatistiky",
+  "settingStatsHint": "Ktoré časti aplikácie sa používajú, nič, čo by identifikovalo vás alebo vaše dieťa. Pomáha zlepšovať aplikáciu.",
   "settingSeason": "Ročné obdobie na mape",
   "seasonAuto": "podľa kalendára",
   "seasonSpring": "jar",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Zabudnúť nákupy",
   "homeLanguageLabel": "Jazyk rodiny (menu a nápoveda)",
   "homeLanguageSame": "Rovnaký ako jazyk hry",
-  "parentPrivacy": "Zásady ochrany súkromia"
+  "parentPrivacy": "Zásady ochrany súkromia",
+  "rateApp": "Ohodnotiť aplikáciu"
 }

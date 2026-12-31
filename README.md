@@ -1,6 +1,6 @@
 # SwypeKids 🎹
 
-Výuková hra pro děti 5–9 let. Učí písmena a slabiky swyp tahem po klávesnici s emoji.
+Hra na čtení, kterou hrají rodiče se svými dětmi (od 27. 12. 2026 není dětská appka: Google Play 13+, mimo kategorii Kids). Posílá jen anonymní statistiky používání, které jde vypnout ([docs/telemetry.md](docs/telemetry.md)). Učí písmena a slabiky swyp tahem po klávesnici s emoji.
 
 Gameplay, progrese a obsahový model: viz [docs/GAMEPLAY.md](docs/GAMEPLAY.md).
 Roadmapa (postavičky, svět, zvuk, lekce, rodiče): viz [docs/ROADMAP.md](docs/ROADMAP.md).

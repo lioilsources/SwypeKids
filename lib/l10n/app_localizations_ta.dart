@@ -313,6 +313,13 @@ class AppLocalizationsTa extends AppLocalizations {
       'டிஸ்லெக்சியா நட்பு எழுத்துரு (OpenDyslexic)';
 
   @override
+  String get settingStats => 'பெயர் குறிப்பிடாத புள்ளிவிவரங்கள்';
+
+  @override
+  String get settingStatsHint =>
+      'ஆப்பின் எந்தப் பகுதிகள் பயன்படுத்தப்படுகின்றன, உங்களையோ உங்கள் குழந்தையையோ அடையாளம் காட்டும் எதுவும் இல்லை. ஆப்பை மேம்படுத்த உதவுகிறது.';
+
+  @override
   String get settingSeason => 'வரைபடத்தில் பருவம்';
 
   @override
@@ -547,4 +554,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'தனியுரிமைக் கொள்கை';
+
+  @override
+  String get rateApp => 'ஆப்பை மதிப்பிடுங்கள்';
 }

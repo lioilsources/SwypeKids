@@ -93,6 +93,8 @@
   "settingMusic": "সংগীত",
   "settingLeftHanded": "বাঁহাতি (উল্টানো কিবোর্ড)",
   "settingDyslexiaFont": "ডিসলেক্সিয়া-বান্ধব ফন্ট (OpenDyslexic)",
+  "settingStats": "বেনামি পরিসংখ্যান",
+  "settingStatsHint": "অ্যাপের কোন অংশ ব্যবহৃত হয়, আপনাকে বা আপনার সন্তানকে শনাক্ত করে এমন কিছু নয়। অ্যাপটি উন্নত করতে সাহায্য করে।",
   "settingSeason": "মানচিত্রে ঋতু",
   "seasonAuto": "ক্যালেন্ডার অনুযায়ী",
   "seasonSpring": "বসন্ত",
@@ -163,5 +165,6 @@
   "storeDebugForget": "কেনা ভুলে যান",
   "homeLanguageLabel": "পরিবারের ভাষা (মেনু ও ইঙ্গিত)",
   "homeLanguageSame": "খেলার ভাষার মতোই",
-  "parentPrivacy": "গোপনীয়তা নীতি"
+  "parentPrivacy": "গোপনীয়তা নীতি",
+  "rateApp": "অ্যাপটিকে রেট দিন"
 }

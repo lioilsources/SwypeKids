@@ -310,6 +310,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingDyslexiaFont => 'Font ramah disleksia (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Statistik anonim';
+
+  @override
+  String get settingStatsHint =>
+      'Bagian aplikasi mana yang digunakan, tanpa hal yang mengidentifikasi Anda atau anak Anda. Membantu menyempurnakan aplikasi.';
+
+  @override
   String get settingSeason => 'Musim di peta';
 
   @override
@@ -544,4 +551,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Kebijakan privasi';
+
+  @override
+  String get rateApp => 'Beri nilai aplikasi';
 }

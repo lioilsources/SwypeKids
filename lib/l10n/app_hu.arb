@@ -93,6 +93,8 @@
   "settingMusic": "Zene",
   "settingLeftHanded": "Balkezes (tükrözött billentyűzet)",
   "settingDyslexiaFont": "Diszlexiabarát betűtípus (OpenDyslexic)",
+  "settingStats": "Névtelen statisztika",
+  "settingStatsHint": "Az alkalmazás mely részeit használják, semmi, ami azonosítaná Önt vagy gyermekét. Segít az alkalmazás fejlesztésében.",
   "settingSeason": "Évszak a térképen",
   "seasonAuto": "a naptár szerint",
   "seasonSpring": "tavasz",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Vásárlások elfelejtése",
   "homeLanguageLabel": "A család nyelve (menük és súgó)",
   "homeLanguageSame": "Ugyanaz, mint a játék nyelve",
-  "parentPrivacy": "Adatvédelmi irányelvek"
+  "parentPrivacy": "Adatvédelmi irányelvek",
+  "rateApp": "Az alkalmazás értékelése"
 }

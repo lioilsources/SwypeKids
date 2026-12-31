@@ -93,6 +93,8 @@
   "settingMusic": "Muziek",
   "settingLeftHanded": "Linkshandig (gespiegeld toetsenbord)",
   "settingDyslexiaFont": "Dyslexievriendelijk lettertype (OpenDyslexic)",
+  "settingStats": "Anonieme statistieken",
+  "settingStatsHint": "Welke onderdelen van de app worden gebruikt, niets wat u of uw kind identificeert. Helpt om de app te verbeteren.",
   "settingSeason": "Seizoen op de kaart",
   "seasonAuto": "volgens de kalender",
   "seasonSpring": "lente",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Aankopen vergeten",
   "homeLanguageLabel": "Taal van het gezin (menu's en hints)",
   "homeLanguageSame": "Dezelfde als de speltaal",
-  "parentPrivacy": "Privacybeleid"
+  "parentPrivacy": "Privacybeleid",
+  "rateApp": "Beoordeel de app"
 }

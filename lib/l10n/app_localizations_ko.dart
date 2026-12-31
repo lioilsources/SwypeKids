@@ -307,6 +307,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingDyslexiaFont => '난독증 친화 글꼴 (OpenDyslexic)';
 
   @override
+  String get settingStats => '익명 통계';
+
+  @override
+  String get settingStatsHint =>
+      '앱의 어떤 부분이 쓰이는지만 확인하며, 보호자님이나 자녀를 식별하는 정보는 없어요. 앱 개선에 도움이 돼요.';
+
+  @override
   String get settingSeason => '지도의 계절';
 
   @override
@@ -538,4 +545,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get parentPrivacy => '개인정보 처리방침';
+
+  @override
+  String get rateApp => '앱 평가하기';
 }

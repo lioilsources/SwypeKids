@@ -311,6 +311,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get settingDyslexiaFont => 'Font pentru dislexie (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Statistici anonime';
+
+  @override
+  String get settingStatsHint =>
+      'Ce părți ale aplicației sunt folosite, nimic care să vă identifice pe dumneavoastră sau pe copilul dumneavoastră. Ajută la îmbunătățirea aplicației.';
+
+  @override
   String get settingSeason => 'Anotimpul pe hartă';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Politica de confidențialitate';
+
+  @override
+  String get rateApp => 'Evaluează aplicația';
 }

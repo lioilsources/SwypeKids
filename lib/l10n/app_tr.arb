@@ -93,6 +93,8 @@
   "settingMusic": "Müzik",
   "settingLeftHanded": "Solak (aynalı klavye)",
   "settingDyslexiaFont": "Disleksi dostu yazı tipi (OpenDyslexic)",
+  "settingStats": "Anonim istatistikler",
+  "settingStatsHint": "Uygulamanın hangi bölümlerinin kullanıldığı, sizi veya çocuğunuzu tanımlayan hiçbir şey yok. Uygulamayı geliştirmeye yardımcı olur.",
   "settingSeason": "Haritada mevsim",
   "seasonAuto": "takvime göre",
   "seasonSpring": "ilkbahar",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Satın alımları unut",
   "homeLanguageLabel": "Ailenin dili (menüler ve ipuçları)",
   "homeLanguageSame": "Oyun diliyle aynı",
-  "parentPrivacy": "Gizlilik politikası"
+  "parentPrivacy": "Gizlilik politikası",
+  "rateApp": "Uygulamayı değerlendir"
 }

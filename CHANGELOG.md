@@ -1,5 +1,12 @@
 # Changelog
 
+## [Nevydáno]
+- Rodičovský koutek: řádek „Ohodnotit appku“ otevře stránku v obchodě. Dítěti se žádost o hodnocení nikdy nezobrazí
+- Anonymní statistiky používání (bez identifikátorů, na vlastní server v EU); vypínač „Anonymní statistiky“ v rodičovském koutku. Appka už není dětská (Google Play 13+, mimo kategorii Kids), obsah zůstává stejný
+
+## [01/12/2026] — v2.18.1
+- Jazyk rodiny (menu a nápověda) platí pro celou rodinu, ne jen pro jedno dítě: v koutku pro rodiče je jeden výběr pro všechny sourozence. Dřív se ukrajinština nebo vietnamština nastavená sourozenci, který zrovna nehrál, neprojevila. Dosavadní nastavení se převede samo
+
 ## [08/11/2026] — v2.18.0
 - Mapa: lekce spojuje cestička loukou — kytky se vlní ve větru podle ročního období, po cestě hopkají zvířátka biotopu, v noci spí; prošlá část cesty je prosvětlená
 - Svět zvířátka: na tácku je od začátku jídlo, pití a hračka (dřív jen jablko, dokud dítě nenašlo slova) a další dárky jako „?“ siluetky, které si dítě vyslouží v lekcích

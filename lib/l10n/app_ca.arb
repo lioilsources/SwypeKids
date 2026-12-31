@@ -93,6 +93,8 @@
   "settingMusic": "Música",
   "settingLeftHanded": "Esquerrà (teclat emmirallat)",
   "settingDyslexiaFont": "Lletra per a la dislèxia (OpenDyslexic)",
+  "settingStats": "Estadístiques anònimes",
+  "settingStatsHint": "Quines parts de l'app s'utilitzen, res que us identifiqui a vosaltres ni al vostre fill o filla. Ajuda a millorar l'app.",
   "settingSeason": "Estació al mapa",
   "seasonAuto": "segons el calendari",
   "seasonSpring": "primavera",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Oblida les compres",
   "homeLanguageLabel": "Idioma de la família (menús i ajuda)",
   "homeLanguageSame": "El mateix que l’idioma del joc",
-  "parentPrivacy": "Política de privadesa"
+  "parentPrivacy": "Política de privadesa",
+  "rateApp": "Valora l'app"
 }

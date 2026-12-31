@@ -93,6 +93,8 @@
   "settingMusic": "Музика",
   "settingLeftHanded": "Для шульги (дзеркальна клавіатура)",
   "settingDyslexiaFont": "Шрифт для людей з дислексією (OpenDyslexic)",
+  "settingStats": "Анонімна статистика",
+  "settingStatsHint": "Які частини застосунку використовуються, нічого, що могло б ідентифікувати вас чи дитину. Допомагає покращувати застосунок.",
   "settingSeason": "Пора року на мапі",
   "seasonAuto": "за календарем",
   "seasonSpring": "весна",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Забути покупки",
   "homeLanguageLabel": "Мова родини (меню та підказки)",
   "homeLanguageSame": "Така сама, як мова гри",
-  "parentPrivacy": "Політика конфіденційності"
+  "parentPrivacy": "Політика конфіденційності",
+  "rateApp": "Оцінити застосунок"
 }

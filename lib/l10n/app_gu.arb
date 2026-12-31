@@ -93,6 +93,8 @@
   "settingMusic": "સંગીત",
   "settingLeftHanded": "ડાબોડી (ઊલટું કીબોર્ડ)",
   "settingDyslexiaFont": "ડિસ્લેક્સિયા-અનુકૂળ ફૉન્ટ (OpenDyslexic)",
+  "settingStats": "અનામી આંકડા",
+  "settingStatsHint": "એપના કયા ભાગોનો ઉપયોગ થાય છે, તમને કે તમારા બાળકને ઓળખાવે તેવું કંઈ નહીં. એપ સુધારવામાં મદદ કરે છે.",
   "settingSeason": "નકશા પર ઋતુ",
   "seasonAuto": "કેલેન્ડર પ્રમાણે",
   "seasonSpring": "વસંત",
@@ -163,5 +165,6 @@
   "storeDebugForget": "ખરીદી ભૂલી જાઓ",
   "homeLanguageLabel": "પરિવારની ભાષા (મેનુ અને સૂચનો)",
   "homeLanguageSame": "રમતની ભાષા જેવી જ",
-  "parentPrivacy": "ગોપનીયતા નીતિ"
+  "parentPrivacy": "ગોપનીયતા નીતિ",
+  "rateApp": "એપને રેટ કરો"
 }

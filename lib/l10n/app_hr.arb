@@ -93,6 +93,8 @@
   "settingMusic": "Glazba",
   "settingLeftHanded": "Ljevoruk (zrcaljena tipkovnica)",
   "settingDyslexiaFont": "Font prilagođen disleksiji (OpenDyslexic)",
+  "settingStats": "Anonimna statistika",
+  "settingStatsHint": "Koji se dijelovi aplikacije koriste, ništa što identificira vas ili vaše dijete. Pomaže poboljšati aplikaciju.",
   "settingSeason": "Godišnje doba na karti",
   "seasonAuto": "prema kalendaru",
   "seasonSpring": "proljeće",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Zaboravi kupnje",
   "homeLanguageLabel": "Jezik obitelji (izbornici i pomoć)",
   "homeLanguageSame": "Isti kao jezik igre",
-  "parentPrivacy": "Pravila privatnosti"
+  "parentPrivacy": "Pravila privatnosti",
+  "rateApp": "Ocijeni aplikaciju"
 }

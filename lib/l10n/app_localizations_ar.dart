@@ -308,6 +308,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingDyslexiaFont => 'خط مناسب لعسر القراءة (OpenDyslexic)';
 
   @override
+  String get settingStats => 'إحصاءات مجهولة';
+
+  @override
+  String get settingStatsHint =>
+      'أي أجزاء التطبيق تُستخدم، دون أي شيء يحدّد هويتك أو هوية طفلك. يساعد في تحسين التطبيق.';
+
+  @override
   String get settingSeason => 'الفصل على الخريطة';
 
   @override
@@ -542,4 +549,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get rateApp => 'قيّم التطبيق';
 }

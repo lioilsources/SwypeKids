@@ -309,6 +309,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingDyslexiaFont => 'Fonte para dislexia (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Estatísticas anônimas';
+
+  @override
+  String get settingStatsHint =>
+      'Quais partes do app são usadas, nada que identifique você ou seu filho. Ajuda a melhorar o app.';
+
+  @override
   String get settingSeason => 'Estação no mapa';
 
   @override
@@ -544,6 +551,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Política de privacidade';
+
+  @override
+  String get rateApp => 'Avaliar o app';
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -852,6 +862,13 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
   String get settingDyslexiaFont => 'Letra para dislexia (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Estatísticas anónimas';
+
+  @override
+  String get settingStatsHint =>
+      'Que partes da app são utilizadas, nada que o identifique a si ou ao seu filho. Ajuda a melhorar a app.';
+
+  @override
   String get settingSeason => 'Estação no mapa';
 
   @override
@@ -1087,4 +1104,7 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get parentPrivacy => 'Política de privacidade';
+
+  @override
+  String get rateApp => 'Avaliar a app';
 }

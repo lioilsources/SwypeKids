@@ -156,6 +156,7 @@ class _SentenceBuilderScreenState extends State<SentenceBuilderScreen> {
   Future<void> _playWord(Lesson lesson) async {
     AudioService.instance.play(Sfx.tap);
     await Navigator.of(context).push(MaterialPageRoute(
+      settings: const RouteSettings(name: 'game'),
       builder: (_) => GameScreen(
         pack: _pack!,
         unitIndex: 0,

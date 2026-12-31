@@ -310,6 +310,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingDyslexiaFont => 'Schrift für Legasthenie (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonyme Statistiken';
+
+  @override
+  String get settingStatsHint =>
+      'Welche Teile der App genutzt werden, nichts, was Sie oder Ihr Kind identifiziert. Hilft, die App zu verbessern.';
+
+  @override
   String get settingSeason => 'Jahreszeit auf der Karte';
 
   @override
@@ -545,4 +552,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Datenschutzerklärung';
+
+  @override
+  String get rateApp => 'App bewerten';
 }

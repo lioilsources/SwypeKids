@@ -16,9 +16,9 @@ metadata pro fastlane a `fastlane metadata` je nahraje (§2, §3).
 | applicationId (Android) | `com.ab.SwypeKids` |
 | Primární jazyk | čeština |
 | Kategorie | Vzdělávání (Education); sekundární Apple: Hry › Vzdělávací nebo žádná |
-| Apple „Made for Kids“ | ano, věk **6–8** (nevratné po schválení) |
+| Apple „Made for Kids“ | **ne** od 27. 12. 2026 (Olin: „nechci dětskou apku“); dřív 6–8. Pokud už ho App Store Connect drží, změna jde jen přes podporu Applu / novou verzi (dělá koordinační session) |
 | Apple věkové hodnocení | 4+ (všechny otázky „None“; bez neomezeného webu, bez hazardu, bez soutěží) |
-| Google cílové publikum | 5 a méně + 6–8 (9–12 volitelně, popis říká 5–9); „apeluje na děti“ ano → platí zásady Families |
+| Google cílové publikum | **13–15, 16–17, 18+** od 27. 12. 2026, mimo Families (pro rodiče s dětmi); dřív 5 a méně + 6–8 |
 | Google účet | organizace **Ol1n** (ID 6905472302263288009, ne osobní účet) — bez povinného uzavřeného testu, rovnou do produkce |
 | Cena | zdarma; bez nákupů v aplikaci (obchod je v kódu vypnutý, `StoreConfig.enabled = false`) |
 | Země | všechny kromě **Číny (pevninské)** a zatím **Japonska** (`docs/MONETIZATION.md` §9) |
@@ -31,24 +31,41 @@ metadata pro fastlane a `fastlane metadata` je nahraje (§2, §3).
 
 ### Apple — App Privacy („nutriční štítek“)
 
-„Data Not Collected“ — aplikace nemá síťové volání, analytiku ani SDK třetích
-stran (`docs/PRIVACY.md`). Tracking: ne.
+Od prvního vydání s anonymními statistikami (`ol1n_telemetry`,
+`docs/telemetry.md`; buildy se secrets `TELEMETRY_KEY` a `TELEMETRY_HOST`)
+se štítek mění **ve stejném vydání**; starší vydání měla „Data Not Collected“.
+
+- **Usage Data** › Product Interaction a **Diagnostics** › Other Diagnostic
+  Data; účel **Analytics**.
+- **Not linked to the user** (bez účtu, bez ID zařízení, relace má náhodné
+  ID jen v paměti), **Tracking: No**.
+- Šifrováno při přenosu (HTTPS); smazat na žádost nejde (anonymní).
+- SDK třetích stran žádné; příjemce je vlastní server provozovatele v EU.
 
 ### Google — App content (odpovědi ověřené proti kódu, 15. 10. 2026)
 
 Release AAB má jen oprávnění `VIBRATE` (+ `DUMP` a
 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` z androidx, systémová/interní);
-**`INTERNET` v release manifestu není** (je jen v `debug`/`profile`). Pluginy:
+od 27. 12. 2026 i **`INTERNET`** (jen anonymní statistiky na vlastní server,
+`docs/telemetry.md`). Pluginy:
 `flutter_tts` (systémový TTS), `flutter_soloud`, `shared_preferences`,
-`path_provider` — žádné Firebase/Play Services, analytika, reklamy ani
+`path_provider`, `ol1n_telemetry` (bez závislostí, vlastní) — žádné
+Firebase/Play Services, analytická SDK třetích stran, reklamy ani
 `in_app_purchase` (`StoreConfig.enabled = false`, `FakeStore`).
 
-**Data safety**
+**Data safety** (od vydání s anonymními statistikami; štítek se mění ve
+stejném vydání, starší vydání měla „No data collected“)
 
-- Shromažďuje nebo sdílí aplikace některý z požadovaných typů dat? **Ne.**
-  Jméno dítěte a postup zůstávají v `shared_preferences` v zařízení — data,
-  která zařízení neopustí, Google za „shromážděná“ nepovažuje. Tím dotazník
-  končí (šifrování / žádost o smazání se pak neptá).
+- Shromažďuje nebo sdílí aplikace některý z požadovaných typů dat? **Ano.**
+- Typy: **App activity › App interactions** a **App info and performance ›
+  Diagnostics**. Nic jiného (žádná poloha, kontakty, identifikátory, jméno
+  dítěte, osobní údaje). Jméno dítěte a postup zůstávají v
+  `shared_preferences` v zařízení.
+- Sdílení s třetími stranami: **ne**. Zpracování jen dočasné: ne (12 měsíců).
+- Povinné / volitelné: **volitelné** (vypínač „Anonymní statistiky“ v
+  rodičovském koutku). Účel: **Analytics**.
+- Šifrováno při přenosu: **ano**. Žádost o smazání: **ne** (anonymní, nejde
+  dohledat).
 - URL pro smazání účtu: není potřeba (žádné účty).
 
 **Obsahové hodnocení (IARC)** — kategorie *Reference, News, or Educational*
@@ -59,12 +76,15 @@ PEGI 3 / ESRB Everyone / USK 0.
 
 **Cílové publikum a obsah**
 
-- Věkové skupiny: **5 a méně**, **6–8** (9–12 lze přidat). Jen dětské
-  skupiny → aplikace je „primárně pro děti“ a musí splnit zásady Families,
-  což splňuje: bez reklam, bez SDK třetích stran, bez sběru dat, bez odkazů
-  ven a nákupů; rodičovský koutek za bránou.
-- „Může aplikace neúmyslně oslovit děti?“ — neptá se (cílí na děti).
-- Teacher Approved: nepodává se, Google vybírá aplikace z Families sám.
+- Od 27. 12. 2026 appka není dětská (Olin: „nechci dětskou apku, doplň
+  telemetrii“). Věkové skupiny: **13–15**, **16–17**, **18+**, nikdy skupina
+  pod 13 let → appka nespadá pod zásady Families ani „Designed for Families“.
+  Appku používá rodič s dítětem; listing a texty to tak mají říkat.
+- „Může aplikace neúmyslně oslovit děti?“ — odpovědět pravdivě podle
+  listingu; když ho Play vrátí s tím, že láká děti, upravit listing, ne
+  cílovou skupinu.
+- Do 27. 12. 2026 byly zaškrtnuté skupiny 5 a méně + 6–8 (Families). Změnu
+  v Play Console dělá koordinační session, ne tohle repo.
 
 **Ostatní deklarace**: reklamy **ne** · přístup k aplikaci: vše bez omezení
 (rodičovská brána není přihlášení; do poznámky lze vložit text níže) ·
@@ -74,14 +94,17 @@ COVID ne · oprávnění k poloze/fotkám/kontaktům žádná · Advertising ID:
 ### Poznámka pro recenzenta (Apple „App Review Information › Notes“)
 
 ```
-SwypeKids is an offline reading game for children aged 5–9. It makes no
-network requests, has no accounts, no ads, no analytics and no in-app
-purchases. There are no external links anywhere in the child-facing UI.
+SwypeKids is a reading game that parents play with their children. It
+works offline and has no accounts, no ads and no in-app purchases. The
+only network traffic is anonymous usage statistics sent to the developer's
+own server (no identifiers; can be turned off in the parent corner). There
+are no external links anywhere in the child-facing UI.
 
 Parent corner: open the drawer (top-left menu) and tap "Pro rodiče" /
 "For parents". It is protected by a parental gate: a multiplication
 question (e.g. 7 × 8) with three answers. Inside are only settings (sound,
-time limit, sibling profiles, dyslexia font) and learning statistics; no
+time limit, sibling profiles, dyslexia font, anonymous statistics) and
+learning statistics; no
 links, no purchases.
 
 To change the language: the flag in the top bar of the map. All nine
@@ -184,11 +207,12 @@ lokalizací vlastní sadu (iPhone 6,9", 6,3" a iPad 13").
 
 1. Aplikace `com.ol1n.SwypeKids` → nová verze 2.17.x (založí ji i
    `fastlane screenshots`), vybrat poslední build z TestFlightu.
-2. App Information: kategorie, věkové hodnocení (dotazník), „Made for
-   Kids“ 6–8, Content Rights (vlastní obsah; nálepky a průvodci jsou
+2. App Information: kategorie, věkové hodnocení (dotazník), **bez** „Made
+   for Kids“ (od 27. 12. 2026), Content Rights (vlastní obsah; nálepky a průvodci jsou
    generované a vlastněné autorem).
 3. Pricing and Availability: zdarma; odškrtnout China mainland a Japan.
-4. App Privacy: URL zásad + „Data Not Collected“.
+4. App Privacy: URL zásad + štítek podle §1 (Usage Data + Diagnostics,
+   nepropojené, bez sledování) ve vydání, které statistiky poprvé posílá.
 5. Snímky: `fastlane screenshots`; texty: `fastlane metadata` (§2). Ručně
    jen název a podtitul (App Information), když se mění.
 6. Header and Search Results: nahrát hlavičku a obrázek pro hledání,
@@ -287,7 +311,7 @@ Dítě přejíždí prstem po klávesnici s obrázky a skládá slabiky a slova 
 • Pro rodiče (za bránou): které písmeno dítěti nejde, tipy pro doma, časový limit, profily sourozenců, režim pro leváky, písmo pro dyslektiky
 • 9 jazyků v jedné aplikaci: čeština, angličtina, němčina, španělština, italština, francouzština, portugalština, čínština (pinyin), japonština (hiragana)
 • Jazyk rodiny: menu, nápověda a rodičovský koutek i ukrajinsky, rusky a vietnamsky — pro děti, které se učí číst česky a doma mluví jinak
-• Funguje úplně offline, nesbírá žádná data, bez reklam a nákupů
+• Funguje úplně offline, bez reklam a nákupů; jen anonymní statistiky používání, které jde vypnout
 
 Pro děti od 5 let, které se chystají do první třídy, i pro prvňáky, kteří potřebují číst v klidu a vlastním tempem.
 ```
@@ -322,7 +346,7 @@ Your child swipes across a picture keyboard to build syllables and words — in 
 • For parents (behind a gate): which letter needs work, tips for home, daily time limit, sibling profiles, left-handed mode, dyslexia-friendly font
 • 9 languages in one app: English, Czech, German, Spanish, Italian, French, Portuguese, Chinese (pinyin), Japanese (hiragana)
 • Family language: menus, hints and the parent corner also in Ukrainian, Russian and Vietnamese — for children who learn to read in a language other than the one spoken at home
-• Works fully offline, collects no data, no ads, no purchases
+• Works fully offline, no ads, no purchases; only anonymous usage statistics, which can be turned off
 
 For children from age 5 getting ready for school, and for first-graders who need calm reading practice at their own pace.
 ```
@@ -356,7 +380,7 @@ Dein Kind wischt mit dem Finger über eine Tastatur mit Bildern und setzt Silben
 • Für Eltern (hinter einer Sperre): welcher Buchstabe noch schwerfällt, Tipps für zu Hause, tägliches Zeitlimit, Geschwisterprofile, Linkshändermodus, Schrift für Legastheniker
 • 9 Sprachen in einer App: Deutsch, Englisch, Tschechisch, Spanisch, Italienisch, Französisch, Portugiesisch, Chinesisch (Pinyin), Japanisch (Hiragana)
 • Familiensprache: Menüs, Hinweise und Elternecke auch auf Ukrainisch, Russisch und Vietnamesisch — für Kinder, die in einer anderen Sprache lesen lernen, als zu Hause gesprochen wird
-• Funktioniert komplett offline, sammelt keine Daten, keine Werbung, keine Käufe
+• Funktioniert komplett offline, keine Werbung, keine Käufe; nur anonyme Nutzungsstatistiken, abschaltbar
 
 Für Kinder ab 5 Jahren vor dem Schulstart und für Erstklässler, die in Ruhe und im eigenen Tempo lesen üben möchten.
 ```
@@ -390,7 +414,7 @@ Tu hijo desliza el dedo por un teclado con dibujos y forma sílabas y palabras, 
 • Para madres y padres (tras una puerta): qué letra cuesta más, consejos para casa, límite de tiempo diario, perfiles de hermanos, modo para zurdos, letra para dislexia
 • 9 idiomas en una sola app: español, inglés, checo, alemán, italiano, francés, portugués, chino (pinyin), japonés (hiragana)
 • Idioma de la familia: menús, ayudas y rincón para padres también en ucraniano, ruso y vietnamita — para niños que aprenden a leer en un idioma distinto del que se habla en casa
-• Funciona totalmente sin conexión, no recoge datos, sin anuncios, sin compras
+• Funciona totalmente sin conexión, sin anuncios ni compras; solo estadísticas de uso anónimas, que se pueden desactivar
 
 Para niños a partir de 5 años que se preparan para el colegio y para los de primero que necesitan practicar la lectura con calma y a su ritmo.
 ```
@@ -424,7 +448,7 @@ A criança desliza o dedo por um teclado com figuras e monta sílabas e palavras
 • Para os pais (atrás de um portão): qual letra está difícil, dicas para casa, limite de tempo diário, perfis de irmãos, modo para canhotos, fonte para dislexia
 • 9 idiomas em um só app: português, inglês, tcheco, alemão, espanhol, italiano, francês, chinês (pinyin), japonês (hiragana)
 • Idioma da família: menus, dicas e cantinho dos pais também em ucraniano, russo e vietnamita — para crianças que aprendem a ler em um idioma diferente do falado em casa
-• Funciona totalmente offline, não coleta dados, sem anúncios, sem compras
+• Funciona totalmente offline, sem anúncios nem compras; só estatísticas de uso anônimas, que podem ser desativadas
 
 Para crianças a partir de 5 anos que se preparam para a escola e para as do primeiro ano que precisam praticar a leitura com calma e no próprio ritmo.
 ```
@@ -458,7 +482,7 @@ Votre enfant glisse le doigt sur un clavier d’images et assemble des syllabes 
 • Pour les parents (derrière un portail) : quelle lettre pose problème, conseils pour la maison, limite de temps quotidienne, profils des frères et sœurs, mode gaucher, police pour la dyslexie
 • 9 langues dans une seule appli : français, anglais, tchèque, allemand, espagnol, italien, portugais, chinois (pinyin), japonais (hiragana)
 • Langue de la famille : menus, aides et coin parents aussi en ukrainien, russe et vietnamien — pour les enfants qui apprennent à lire dans une autre langue que celle de la maison
-• Fonctionne entièrement hors ligne, ne collecte aucune donnée, sans publicité, sans achats
+• Fonctionne entièrement hors ligne, sans publicité ni achats ; seulement des statistiques d’utilisation anonymes, désactivables
 
 Pour les enfants dès 5 ans qui se préparent à l’école et pour les élèves de CP qui ont besoin de s’exercer à lire au calme, à leur rythme.
 ```
@@ -492,7 +516,7 @@ Il bambino scorre il dito su una tastiera di figure e compone sillabe e parole, 
 • Per i genitori (dietro un cancello): quale lettera è ancora difficile, consigli per casa, limite di tempo giornaliero, profili dei fratelli, modalità per mancini, carattere per la dislessia
 • 9 lingue in una sola app: italiano, inglese, ceco, tedesco, spagnolo, francese, portoghese, cinese (pinyin), giapponese (hiragana)
 • Lingua di famiglia: menu, aiuti e angolo dei genitori anche in ucraino, russo e vietnamita — per i bambini che imparano a leggere in una lingua diversa da quella parlata a casa
-• Funziona completamente offline, non raccoglie dati, niente pubblicità, niente acquisti
+• Funziona completamente offline, niente pubblicità né acquisti; solo statistiche d’uso anonime, disattivabili
 
 Per i bambini dai 5 anni che si preparano alla scuola e per quelli di prima che hanno bisogno di esercitarsi a leggere con calma, al proprio ritmo.
 ```
@@ -528,7 +552,7 @@ SwypeKids — гра, у якій діти 5–9 років вчаться чи�
 • Чотири провідники: Панда, Капібара, Жирафа і Гепард
 • Сотні ілюстрованих наліпок і значків — без тиску і без «серій»
 • Для батьків (за захисними дверцятами): яка літера не вдається, поради для дому, ліміт часу, профілі братів і сестер, режим для шульг, шрифт для дітей із дислексією
-• Працює повністю офлайн, не збирає жодних даних, без реклами й покупок
+• Працює повністю офлайн, без реклами й покупок; лише анонімна статистика використання, яку можна вимкнути
 
 Для дітей від 5 років, які готуються до школи, і для першокласників, що хочуть читати спокійно й у власному темпі.
 ```
@@ -564,7 +588,7 @@ SwypeKids — игра, в которой дети 5–9 лет учатся ч�
 • Четыре проводника: Панда, Капибара, Жираф и Гепард
 • Сотни иллюстрированных наклеек и значков — без давления
 • Для родителей (за защитой): какая буква не получается, советы, лимит времени, профили братьев и сестёр, режим для левшей, шрифт для детей с дислексией
-• Работает полностью офлайн, не собирает данные, без рекламы и покупок
+• Работает полностью офлайн, без рекламы и покупок; только анонимная статистика использования, которую можно отключить
 ```
 
 **Co je nového (2.17.3):** Обновление для новейшей iOS (теперь нужна iOS 15 или новее) и небольшие улучшения.
@@ -598,7 +622,7 @@ Con học trường Séc (hoặc Anh, Đức…) nhưng ở nhà nói tiếng Vi
 • Bốn bạn đồng hành: Gấu trúc, Chuột lang nước, Hươu cao cổ và Báo
 • Hàng trăm nhãn dán minh họa và huy hiệu — không áp lực, không chuỗi ngày
 • Dành cho phụ huynh (có khóa): chữ nào bé còn yếu, mẹo học ở nhà, giới hạn thời gian, hồ sơ cho anh chị em, chế độ thuận tay trái, phông chữ cho trẻ khó đọc
-• Hoạt động hoàn toàn offline, không thu thập dữ liệu, không quảng cáo, không mua hàng
+• Hoạt động hoàn toàn offline, không quảng cáo, không mua hàng; chỉ có thống kê sử dụng ẩn danh, có thể tắt
 
 Dành cho trẻ từ 5 tuổi chuẩn bị vào lớp 1 và các bé lớp 1 muốn tập đọc thong thả theo nhịp của mình.
 ```

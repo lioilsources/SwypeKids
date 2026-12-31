@@ -310,6 +310,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settingDyslexiaFont => 'Czcionka dla dyslektyków (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonimowe statystyki';
+
+  @override
+  String get settingStatsHint =>
+      'Z których części aplikacji się korzysta, nic, co pozwalałoby zidentyfikować użytkownika lub jego dziecko. Pomaga ulepszać aplikację.';
+
+  @override
   String get settingSeason => 'Pora roku na mapie';
 
   @override
@@ -544,4 +551,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Polityka prywatności';
+
+  @override
+  String get rateApp => 'Oceń aplikację';
 }

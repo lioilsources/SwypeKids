@@ -93,6 +93,8 @@
   "settingMusic": "ดนตรี",
   "settingLeftHanded": "ถนัดซ้าย (แป้นพิมพ์กลับด้าน)",
   "settingDyslexiaFont": "แบบอักษรสำหรับผู้มีภาวะดิสเล็กเซีย (OpenDyslexic)",
+  "settingStats": "สถิติแบบไม่ระบุตัวตน",
+  "settingStatsHint": "ดูว่ามีการใช้ส่วนใดของแอปบ้าง โดยไม่มีสิ่งที่ระบุตัวตนของคุณหรือบุตรหลาน ช่วยปรับปรุงแอป",
   "settingSeason": "ฤดูบนแผนที่",
   "seasonAuto": "ตามปฏิทิน",
   "seasonSpring": "ฤดูใบไม้ผลิ",
@@ -163,5 +165,6 @@
   "storeDebugForget": "ลืมการซื้อ",
   "homeLanguageLabel": "ภาษาของครอบครัว (เมนูและคำใบ้)",
   "homeLanguageSame": "เหมือนภาษาของเกม",
-  "parentPrivacy": "นโยบายความเป็นส่วนตัว"
+  "parentPrivacy": "นโยบายความเป็นส่วนตัว",
+  "rateApp": "ให้คะแนนแอป"
 }

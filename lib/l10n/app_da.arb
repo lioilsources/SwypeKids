@@ -93,6 +93,8 @@
   "settingMusic": "Musik",
   "settingLeftHanded": "Venstrehåndet (spejlvendt tastatur)",
   "settingDyslexiaFont": "Skrifttype til ordblinde (OpenDyslexic)",
+  "settingStats": "Anonym statistik",
+  "settingStatsHint": "Hvilke dele af appen der bruges, intet der identificerer dig eller dit barn. Hjælper med at forbedre appen.",
   "settingSeason": "Årstid på kortet",
   "seasonAuto": "efter kalenderen",
   "seasonSpring": "forår",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Glem køb",
   "homeLanguageLabel": "Familiens sprog (menuer og hjælp)",
   "homeLanguageSame": "Samme som spillets sprog",
-  "parentPrivacy": "Privatlivspolitik"
+  "parentPrivacy": "Privatlivspolitik",
+  "rateApp": "Bedøm appen"
 }

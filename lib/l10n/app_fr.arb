@@ -93,6 +93,8 @@
   "settingMusic": "Musique",
   "settingLeftHanded": "Gaucher (clavier en miroir)",
   "settingDyslexiaFont": "Police pour la dyslexie (OpenDyslexic)",
+  "settingStats": "Statistiques anonymes",
+  "settingStatsHint": "Quelles parties de l’app sont utilisées, rien qui vous identifie, vous ou votre enfant. Aide à améliorer l’app.",
   "settingSeason": "Saison sur la carte",
   "seasonAuto": "selon le calendrier",
   "seasonSpring": "printemps",
@@ -266,5 +268,6 @@
   "storeDebugForget": "Oublier les achats",
   "homeLanguageLabel": "Langue de la famille (menus et aides)",
   "homeLanguageSame": "La même que celle du jeu",
-  "parentPrivacy": "Politique de confidentialité"
+  "parentPrivacy": "Politique de confidentialité",
+  "rateApp": "Noter l’app"
 }

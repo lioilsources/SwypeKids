@@ -309,6 +309,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingDyslexiaFont => 'ڈسلیکسیا دوست فونٹ (OpenDyslexic)';
 
   @override
+  String get settingStats => 'گمنام اعداد و شمار';
+
+  @override
+  String get settingStatsHint =>
+      'ایپ کے کون سے حصے استعمال ہوتے ہیں، آپ یا آپ کے بچے کی شناخت کرنے والی کوئی چیز نہیں۔ ایپ کو بہتر بنانے میں مدد دیتا ہے۔';
+
+  @override
   String get settingSeason => 'نقشے پر موسم';
 
   @override
@@ -542,4 +549,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'رازداری کی پالیسی';
+
+  @override
+  String get rateApp => 'ایپ کو ریٹ کریں';
 }

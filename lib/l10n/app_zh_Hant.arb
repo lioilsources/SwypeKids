@@ -93,6 +93,8 @@
   "settingMusic": "音樂",
   "settingLeftHanded": "左撇子（鏡像鍵盤）",
   "settingDyslexiaFont": "閱讀障礙友善字體（OpenDyslexic）",
+  "settingStats": "匿名統計",
+  "settingStatsHint": "只統計使用了應用程式的哪些部分，不含任何可識別您或您孩子身分的資訊。有助於改進應用程式。",
   "settingSeason": "地圖上的季節",
   "seasonAuto": "依照日曆",
   "seasonSpring": "春",
@@ -163,5 +165,6 @@
   "storeDebugForget": "忘記購買紀錄",
   "homeLanguageLabel": "家庭語言（選單與提示）",
   "homeLanguageSame": "與遊戲語言相同",
-  "parentPrivacy": "隱私權政策"
+  "parentPrivacy": "隱私權政策",
+  "rateApp": "為應用程式評分"
 }

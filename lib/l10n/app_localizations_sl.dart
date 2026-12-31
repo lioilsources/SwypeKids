@@ -309,6 +309,13 @@ class AppLocalizationsSl extends AppLocalizations {
   String get settingDyslexiaFont => 'Pisava za disleksijo (OpenDyslexic)';
 
   @override
+  String get settingStats => 'Anonimna statistika';
+
+  @override
+  String get settingStatsHint =>
+      'Kateri deli aplikacije se uporabljajo, nič, kar bi identificiralo vas ali vašega otroka. Pomaga izboljšati aplikacijo.';
+
+  @override
   String get settingSeason => 'Letni čas na zemljevidu';
 
   @override
@@ -543,4 +550,7 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'Pravilnik o zasebnosti';
+
+  @override
+  String get rateApp => 'Oceni aplikacijo';
 }

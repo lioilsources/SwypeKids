@@ -93,6 +93,8 @@
   "settingMusic": "موسیقی",
   "settingLeftHanded": "بایاں ہاتھ (الٹا کی بورڈ)",
   "settingDyslexiaFont": "ڈسلیکسیا دوست فونٹ (OpenDyslexic)",
+  "settingStats": "گمنام اعداد و شمار",
+  "settingStatsHint": "ایپ کے کون سے حصے استعمال ہوتے ہیں، آپ یا آپ کے بچے کی شناخت کرنے والی کوئی چیز نہیں۔ ایپ کو بہتر بنانے میں مدد دیتا ہے۔",
   "settingSeason": "نقشے پر موسم",
   "seasonAuto": "کیلنڈر کے مطابق",
   "seasonSpring": "بہار",
@@ -163,5 +165,6 @@
   "storeDebugForget": "خریداریاں بھلا دیں",
   "homeLanguageLabel": "خاندان کی زبان (مینو اور اشارے)",
   "homeLanguageSame": "کھیل کی زبان جیسی ہی",
-  "parentPrivacy": "رازداری کی پالیسی"
+  "parentPrivacy": "رازداری کی پالیسی",
+  "rateApp": "ایپ کو ریٹ کریں"
 }

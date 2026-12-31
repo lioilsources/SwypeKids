@@ -309,6 +309,13 @@ class AppLocalizationsKn extends AppLocalizations {
   String get settingDyslexiaFont => 'ಡಿಸ್ಲೆಕ್ಸಿಯಾ ಸ್ನೇಹಿ ಫಾಂಟ್ (OpenDyslexic)';
 
   @override
+  String get settingStats => 'ಅನಾಮಧೇಯ ಅಂಕಿಅಂಶಗಳು';
+
+  @override
+  String get settingStatsHint =>
+      'ಆ್ಯಪ್‌ನ ಯಾವ ಭಾಗಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ, ನಿಮ್ಮನ್ನು ಅಥವಾ ನಿಮ್ಮ ಮಗುವನ್ನು ಗುರುತಿಸುವ ಯಾವುದೂ ಇಲ್ಲ. ಆ್ಯಪ್ ಉತ್ತಮಗೊಳಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.';
+
+  @override
   String get settingSeason => 'ನಕ್ಷೆಯಲ್ಲಿ ಋತು';
 
   @override
@@ -543,4 +550,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get parentPrivacy => 'ಗೌಪ್ಯತಾ ನೀತಿ';
+
+  @override
+  String get rateApp => 'ಆ್ಯಪ್‌ಗೆ ರೇಟ್ ಮಾಡಿ';
 }

@@ -93,6 +93,8 @@
   "settingMusic": "Muzică",
   "settingLeftHanded": "Stângaci (tastatură în oglindă)",
   "settingDyslexiaFont": "Font pentru dislexie (OpenDyslexic)",
+  "settingStats": "Statistici anonime",
+  "settingStatsHint": "Ce părți ale aplicației sunt folosite, nimic care să vă identifice pe dumneavoastră sau pe copilul dumneavoastră. Ajută la îmbunătățirea aplicației.",
   "settingSeason": "Anotimpul pe hartă",
   "seasonAuto": "după calendar",
   "seasonSpring": "primăvară",
@@ -163,5 +165,6 @@
   "storeDebugForget": "Uită achizițiile",
   "homeLanguageLabel": "Limba familiei (meniuri și indicii)",
   "homeLanguageSame": "Aceeași cu limba jocului",
-  "parentPrivacy": "Politica de confidențialitate"
+  "parentPrivacy": "Politica de confidențialitate",
+  "rateApp": "Evaluează aplicația"
 }
