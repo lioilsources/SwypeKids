@@ -3,7 +3,7 @@
 than START, concurrency 2, saves PNGs + index next to this script.
 Usage: python3 run_batch.py [--now]"""
 import json, sys, time, datetime, urllib.request, urllib.error, concurrent.futures, os, random
-BASE = os.environ.get('GEN_QUEUE_URL', 'http://localhost:8091')  # gen-queue on the GPU host
+BASE = 'http://' + os.environ.get('SPARK_HOST', 'localhost') + ':8091'
 INFER = f'{BASE}/nim/flux-schnell/v1/infer'
 START = datetime.datetime.now().replace(hour=19, minute=15, second=0, microsecond=0)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out')
