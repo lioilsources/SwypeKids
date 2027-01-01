@@ -24,6 +24,7 @@ lib/
 │   ├── keyboard_data.dart   # Key colors (+ re-exports layout)
 │   ├── keyboard_layout.dart # QWERTY rows + per-key emoji per language (pure Dart, no Flutter)
 │   ├── lessons.dart         # Lesson model, Language/LessonType enums
+│   ├── swype_path.dart      # Rules of one swype: which keys count, doubled letters (MAPPA = one pass over P)
 │   └── models/
 │       ├── content_pack.dart # ContentPack / Unit / CollectibleReward + fromJson
 │       └── sentence.dart     # Sentence builder tiles (pack.sentence), TileUnlock
@@ -78,6 +79,7 @@ test/
 ├── entitlement_service_test.dart # Locks, free language, grandfathering, FakeStore purchases (store_fixture.dart = in-memory pack with bands)
 ├── store_lock_test.dart     # Widget tests with the store switched on: map fog island, GameScreen refusal, child picker
 ├── progress_service_test.dart
+├── lesson_robot_test.dart  # Robot: every lesson of every pack can be finished and unlocks the next unit (GAME_BOT_RUNS, GAME_BOT_SEED)
 ├── game_screen_test.dart   # Widget test: swype → stars → next lesson → sticker
 ├── world_clock_test.dart
 └── audio_service_test.dart

@@ -19,6 +19,10 @@ Rozdíl mezi plánem a skutečným stavem k **31. 12. 2026**, ověřeno proti hl
 - [ ] Monetizace: fáze 1 (entitlementy) hotová a vypnutá, placený obsah od konce Ostrova písmenek zatím nezapnut (`docs/MONETIZATION.md` §7–8, `StoreConfig.enabled = false`)
 - [ ] Roadmapa v2.2 → v4.0 (`docs/ROADMAP.md`) je psaná k v2.1.2 a je zastaralá; hotové jsou zvuk, postavičky, svět zvířátka a profily, zbytek je třeba přeměřit (neověřeno). Další typy kol (`missingLetter`, `pictureOnly`, `reviewMix`), diakritika, statistiky pro rodiče jsou v README TODO (`README.md` „Rozšíření“)
 
+## Hotovo
+
+- [x] 1. 1. 2027: robot „jezdec“ projede při každém `flutter test` všechny lekce všech jazyků (`test/lesson_robot_test.dart`); slova se zdvojeným písmenem (MAPPA, BALL) jdou dokončit jedním přejetím; dlouhá slova se vejdou na kartu
+
 ## Údržba
 
 Po milníku odškrtni hotové, doplň nové a oprav datum. Podrobnosti patří do plánů, tady je jen výtah.
