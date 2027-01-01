@@ -3,6 +3,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../data/keyboard_data.dart';
 import '../data/lessons.dart';
+import '../data/swype_path.dart';
 import 'key_widget.dart';
 import 'swype_painter.dart';
 
@@ -121,7 +122,7 @@ class KeyboardWidgetState extends State<KeyboardWidget>
   }
 
   void _addLetter(String letter) {
-    if (_path.isNotEmpty && _path.last == letter) return;
+    if (!swypeAdds(_path, letter)) return;
     final gk = _keyGlobalKeys[letter]!;
     final ctx = gk.currentContext!;
     final box = ctx.findRenderObject() as RenderBox;

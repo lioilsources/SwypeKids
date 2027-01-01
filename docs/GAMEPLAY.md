@@ -283,6 +283,10 @@ Schéma to už umí, chybí jen UI výběru varianty.
 | `pictureOnly` | ✅ v2.3 | Jen hint emoji, žádný label ani písmena; po chybě se odkryje | aktivní vybavení slova, těžší než listen |
 | `reviewMix` | ✅ v2.3 | Za běhu se nahradí nejslabším dříve naučeným slovem z odemčených písmen (síla slova); id a postup zůstávají u reviewMix uzlu | spaced repetition lite |
 
+Zdvojené písmeno (MAPPA, BALL) se píše jedním přejetím klávesy: prst stejnou
+klávesu dvakrát za sebou nepřejede, karta rozsvítí obě písmena najednou
+(`lib/data/swype_path.dart`).
+
 Zásada pro všechny typy: **žádný dead-end** — každé kolo musí být dohratelné
 i bez zvuku a po libovolném počtu chyb.
 

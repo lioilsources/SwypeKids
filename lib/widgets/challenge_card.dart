@@ -166,83 +166,89 @@ class ChallengeCard extends StatelessWidget {
           ),
           const SizedBox(height: 10),
 
-          // Cílová písmena
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: letters.asMap().entries.map((e) {
-              final i = e.key;
-              final ch = e.value;
-              final reached = path.length > i;
-              final hit = reached && path[i] == ch;
-              final miss = reached && path[i] != ch;
-              final hidden = _isHidden(i);
-              final col = keyColor(ch);
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: Column(
-                  children: [
-                    // Mini emoji nad písmenkem
-                    AnimatedDefaultTextStyle(
-                      duration: const Duration(milliseconds: 200),
-                      style: TextStyle(
-                        fontSize: hit ? 20 : 16,
-                      ),
-                      child: EmojiArt(
-                          miss
-                              ? '❌'
-                              : (hidden && !hit ? '❓' : emojiFor(ch)),
-                          size: hit ? 20 : 16,
-                          // Trefené písmeno: obrázek nad ním zareaguje.
-                          trigger: hit ? 'hit-$i' : null),
-                    ),
-                    const SizedBox(height: 3),
-                    // Políčko s písmenkem
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      curve: Curves.easeOutCubic,
-                      width: hit ? 48 : 44,
-                      height: hit ? 54 : 50,
-                      decoration: BoxDecoration(
-                        color: hit
-                            ? col
-                            : miss
-                                ? const Color(0xFFE74C3C).withOpacity(0.25)
-                                : Colors.white.withOpacity(0.08),
-                        borderRadius: BorderRadius.circular(12),
-                        border: miss
-                            ? Border.all(
-                                color: const Color(0xFFE74C3C), width: 2)
-                            : null,
-                        boxShadow: hit
-                            ? [
-                                BoxShadow(
-                                  color: col.withOpacity(0.6),
-                                  blurRadius: 14,
-                                  spreadRadius: 1,
-                                ),
-                              ]
-                            : null,
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        hidden && !hit && !miss ? '?' : ch,
-                        style: TextStyle(
-                          fontFamily: kDisplayFont,
-                          fontFamilyFallback: kFontFallback,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          color: hit
-                              ? Colors.white
-                              : miss
-                                  ? const Color(0xFFE74C3C)
-                                  : Colors.white.withOpacity(0.2),
+          // Cílová písmena; dlouhé slovo (FARFALLA) se zmenší, aby se vešlo.
+          SizedBox(
+            width: double.infinity,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: letters.asMap().entries.map((e) {
+                  final i = e.key;
+                  final ch = e.value;
+                  final reached = path.length > i;
+                  final hit = reached && path[i] == ch;
+                  final miss = reached && path[i] != ch;
+                  final hidden = _isHidden(i);
+                  final col = keyColor(ch);
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                    child: Column(
+                      children: [
+                        // Mini emoji nad písmenkem
+                        AnimatedDefaultTextStyle(
+                          duration: const Duration(milliseconds: 200),
+                          style: TextStyle(
+                            fontSize: hit ? 20 : 16,
+                          ),
+                          child: EmojiArt(
+                              miss
+                                  ? '❌'
+                                  : (hidden && !hit ? '❓' : emojiFor(ch)),
+                              size: hit ? 20 : 16,
+                              // Trefené písmeno: obrázek nad ním zareaguje.
+                              trigger: hit ? 'hit-$i' : null),
                         ),
-                      ),
+                        const SizedBox(height: 3),
+                        // Políčko s písmenkem
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          curve: Curves.easeOutCubic,
+                          width: hit ? 48 : 44,
+                          height: hit ? 54 : 50,
+                          decoration: BoxDecoration(
+                            color: hit
+                                ? col
+                                : miss
+                                    ? const Color(0xFFE74C3C).withOpacity(0.25)
+                                    : Colors.white.withOpacity(0.08),
+                            borderRadius: BorderRadius.circular(12),
+                            border: miss
+                                ? Border.all(
+                                    color: const Color(0xFFE74C3C), width: 2)
+                                : null,
+                            boxShadow: hit
+                                ? [
+                                    BoxShadow(
+                                      color: col.withOpacity(0.6),
+                                      blurRadius: 14,
+                                      spreadRadius: 1,
+                                    ),
+                                  ]
+                                : null,
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            hidden && !hit && !miss ? '?' : ch,
+                            style: TextStyle(
+                              fontFamily: kDisplayFont,
+                              fontFamilyFallback: kFontFallback,
+                              fontSize: 26,
+                              fontWeight: FontWeight.w900,
+                              color: hit
+                                  ? Colors.white
+                                  : miss
+                                      ? const Color(0xFFE74C3C)
+                                      : Colors.white.withOpacity(0.2),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              );
-            }).toList(),
+                  );
+                }).toList(),
+              ),
+            ),
           ),
           const SizedBox(height: 8),
 

@@ -7,6 +7,7 @@ import '../characters/mascot.dart';
 import '../data/lessons.dart';
 import '../data/models/content_pack.dart';
 import '../data/models/sentence.dart';
+import '../data/swype_path.dart';
 import '../services/achievement_service.dart';
 import '../services/entitlement_service.dart';
 import '../services/pack_service.dart';
@@ -216,16 +217,16 @@ class _GameScreenState extends State<GameScreen>
 
   void _onSwypeUpdate(List<String> path) {
     if (_status != GameStatus.idle) return;
-    setState(() => _livePath = path);
+    setState(() => _livePath = swypeLetters(path, _lesson.target));
   }
 
   void _onSwypeEnd(List<String> path) {
     if (_status != GameStatus.idle) return;
     setState(() {
-      _path = path;
+      _path = swypeLetters(path, _lesson.target);
       _livePath = [];
     });
-    _resolveAttempt(path.join('') == _lesson.target);
+    _resolveAttempt(swypeMatches(path, _lesson.target));
   }
 
   /// Rýmové kolo: výběr obrázku místo swype.

@@ -113,6 +113,9 @@ zh 55 (pinyin), ja 41 (rómadži → hiragana). Zdroj pravdy je `assets/packs/*.
 ```bash
 flutter test            # validace JSON packů + persistence postupu
 flutter analyze
+
+# robot „jezdec“: dlouhý běh (všechny lekce přes obrazovku, víc špatných tahů)
+GAME_BOT_RUNS=20 GAME_BOT_SEED=7 flutter test test/lesson_robot_test.dart
 ```
 
 Obsah se upravuje přímo v `assets/packs/*.json`; `flutter test` pack validuje.
