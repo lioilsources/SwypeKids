@@ -10,7 +10,6 @@ import 'package:swype_kids/screens/word_sentence_screen.dart';
 import 'package:swype_kids/services/progress_service.dart';
 import 'package:swype_kids/services/settings_service.dart';
 import 'package:swype_kids/widgets/challenge_card.dart';
-import 'package:swype_kids/widgets/key_widget.dart';
 import 'package:swype_kids/widgets/keyboard_widget.dart';
 import 'package:swype_kids/widgets/star_celebration.dart';
 import 'helpers.dart';
@@ -45,24 +44,8 @@ const _pack = ContentPack(
   ],
 );
 
-Finder _key(String letter) =>
-    find.byWidgetPredicate((w) => w is KeyWidget && w.letter == letter);
-
-/// Swype přes klávesy [letters]; na každé další klávese prst chvíli
-/// setrvá (dwell), jako by to udělalo dítě.
-Future<void> _swype(WidgetTester tester, List<String> letters) async {
-  final gesture = await tester.startGesture(tester.getCenter(_key(letters[0])));
-  await gesture.moveBy(const Offset(0, -2));
-  await gesture.moveBy(const Offset(0, 2));
-  await tester.pump();
-  for (final l in letters.skip(1)) {
-    await gesture.moveTo(tester.getCenter(_key(l)));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
-  }
-  await gesture.up();
-  await tester.pump();
-}
+const _key = findKey;
+const _swype = swypeKeys;
 
 void main() {
   setUp(() async {
@@ -129,6 +112,61 @@ void main() {
 
     // Doběhnout zbývající časovače (fade stopy klávesnice)
     await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('zdvojené písmeno: jedno přejetí přes P napíše obě P v MAPPA',
+      (tester) async {
+    const mappa = ContentPack(
+      schemaVersion: 1,
+      id: 'test-double',
+      language: Language.it,
+      units: [
+        Unit(
+          id: 'u1',
+          title: 'P',
+          icon: '🗺️',
+          reward: CollectibleReward(emoji: '🐼'),
+          lessons: [
+            Lesson(
+                id: 'd1',
+                unlocked: ['M', 'A', 'P'],
+                target: 'MAPPA',
+                display: 'MAPPA',
+                hint: '🗺️',
+                label: 'MAP-PA'),
+          ],
+        ),
+      ],
+    );
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(localizedApp(
+      home: const GameScreen(pack: mappa, unitIndex: 0),
+    ));
+    List<String> shown() =>
+        tester.widget<ChallengeCard>(find.byType(ChallengeCard)).path;
+
+    // Chybějící A je pořád chyba.
+    await _swype(tester, ['M', 'P', 'A']);
+    expect(ProgressService.instance.starsFor(mappa.id, 'd1'), 0);
+    await tester.pump(const Duration(milliseconds: 1000));
+
+    // Během tahu se na kartě rozsvítí obě P najednou, A zůstane na řadě.
+    final gesture = await tester.startGesture(tester.getCenter(_key('M')));
+    await gesture.moveBy(const Offset(0, -2));
+    for (final l in ['A', 'P']) {
+      await gesture.moveTo(tester.getCenter(_key(l)));
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    expect(shown(), ['M', 'A', 'P', 'P']);
+    await gesture.moveTo(tester.getCenter(_key('A')));
+    await tester.pump(const Duration(milliseconds: 150));
+    await gesture.up();
+    await tester.pump();
+    expect(shown(), ['M', 'A', 'P', 'P', 'A']);
+    expect(ProgressService.instance.starsFor(mappa.id, 'd1'), 2);
+    await tester.pump(const Duration(seconds: 4));
   });
 
   test('reviewMix vybere nejslabší naučené slovo z odemčených písmen', () {
@@ -405,5 +443,34 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const ValueKey('mascot-wave')), findsNothing);
     await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('dlouhé slovo se vejde na kartu telefonu', (tester) async {
+    tester.view.physicalSize = const Size(360, 780) * 3;
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    const word = 'FARFALLA';
+    await tester.pumpWidget(localizedApp(
+      home: Scaffold(
+        body: Center(
+          child: ChallengeCard(
+            lesson: const Lesson(id: 'l', unlocked: [], target: word,
+                display: word, hint: '🦋', label: 'FAR-FAL-LA'),
+            path: word.split(''), // trefená písmena jsou nejširší
+            status: GameStatus.idle,
+            shake: false,
+            emojiFor: (_) => '🦋',
+          ),
+        ),
+      ),
+    ));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(tester.takeException(), isNull);
+    final card = tester.getRect(find.byType(ChallengeCard));
+    for (final letter in [find.text('F').first, find.text('A').last]) {
+      final r = tester.getRect(letter);
+      expect(r.left, greaterThan(card.left));
+      expect(r.right, lessThan(card.right));
+    }
   });
 }

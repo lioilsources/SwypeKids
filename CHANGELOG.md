@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Nevydáno]
+- Slova se zdvojeným písmenem (MAPPA, BALL, POMME) jdou dokončit: jedno přejetí klávesy napíše obě písmena. Dřív se na nich italština, němčina, francouzština, španělština a čínština zastavily
+- Dlouhá slova (FARFALLA, PAPILLON) se vejdou na kartu, písmena se zmenší
 - Rodičovský koutek: řádek „Ohodnotit appku“ otevře stránku v obchodě. Dítěti se žádost o hodnocení nikdy nezobrazí
 - Anonymní statistiky používání (bez identifikátorů, na vlastní server v EU); vypínač „Anonymní statistiky“ v rodičovském koutku. Appka už není dětská (Google Play 13+, mimo kategorii Kids), obsah zůstává stejný
 

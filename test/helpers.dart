@@ -9,6 +9,7 @@ import 'package:swype_kids/data/models/content_pack.dart';
 import 'package:swype_kids/services/pack_service.dart';
 import 'package:swype_kids/ui/emoji_art.dart';
 import 'package:swype_kids/l10n/app_localizations.dart';
+import 'package:swype_kids/widgets/key_widget.dart';
 
 /// MaterialApp s lokalizací (UI česky) pro widget testy.
 Widget localizedApp({required Widget home, Locale locale = const Locale('cs')}) =>
@@ -48,4 +49,26 @@ Future<void> settle(WidgetTester tester,
   for (var t = Duration.zero; t < total; t += step) {
     await tester.pump(step);
   }
+}
+
+/// Klávesa [letter] na herní klávesnici.
+Finder findKey(String letter) =>
+    find.byWidgetPredicate((w) => w is KeyWidget && w.letter == letter);
+
+/// Swype přes klávesy [letters]; na každé další klávese prst chvíli
+/// setrvá (dwell), jako by to udělalo dítě. Stejné písmeno dvakrát za sebou
+/// = prst na klávese zůstane.
+Future<void> swypeKeys(WidgetTester tester, List<String> letters) async {
+  final gesture =
+      await tester.startGesture(tester.getCenter(findKey(letters[0])));
+  await gesture.moveBy(const Offset(0, -2));
+  await gesture.moveBy(const Offset(0, 2));
+  await tester.pump();
+  for (final l in letters.skip(1)) {
+    await gesture.moveTo(tester.getCenter(findKey(l)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+  await gesture.up();
+  await tester.pump();
 }
